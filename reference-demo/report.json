@@ -1,0 +1,271 @@
+{
+  "componentCount": 1066,
+  "obstacleCount": 18,
+  "modifiedDesignators": [],
+  "repairModifiedDesignators": [],
+  "newlyBlockedChecks": [
+    "usb-lower"
+  ],
+  "resolvedChecks": [
+    "usb-lower"
+  ],
+  "cases": {
+    "before": {
+      "usb-lower": {
+        "designator": "USB1",
+        "direction": "-X",
+        "positionMm": {
+          "x": 8.69188,
+          "y": -109.93755
+        },
+        "status": "clear",
+        "entryCollisions": [],
+        "seatedCollisions": [],
+        "pathCollisions": [],
+        "blockedOnlyInTransit": false
+      },
+      "usb-upper": {
+        "designator": "USB2",
+        "direction": "-X",
+        "positionMm": {
+          "x": 7.74446,
+          "y": -87.45855
+        },
+        "status": "clear",
+        "entryCollisions": [],
+        "seatedCollisions": [],
+        "pathCollisions": [],
+        "blockedOnlyInTransit": false
+      },
+      "top-cn1": {
+        "designator": "CN1",
+        "direction": "+Z",
+        "positionMm": {
+          "x": 62.96636124,
+          "y": -140.843
+        },
+        "status": "clear",
+        "entryCollisions": [],
+        "seatedCollisions": [],
+        "pathCollisions": [],
+        "blockedOnlyInTransit": false
+      },
+      "top-cn2": {
+        "designator": "CN2",
+        "direction": "+Z",
+        "positionMm": {
+          "x": 80.96375476,
+          "y": -140.84320828
+        },
+        "status": "clear",
+        "entryCollisions": [],
+        "seatedCollisions": [],
+        "pathCollisions": [],
+        "blockedOnlyInTransit": false
+      },
+      "south-jcom": {
+        "designator": "JCOM1",
+        "direction": "-Y",
+        "positionMm": {
+          "x": 40.64768096,
+          "y": -218.6523948
+        },
+        "status": "clear",
+        "entryCollisions": [],
+        "seatedCollisions": [],
+        "pathCollisions": [],
+        "blockedOnlyInTransit": false
+      }
+    },
+    "blocked": {
+      "usb-lower": {
+        "designator": "USB1",
+        "direction": "-X",
+        "positionMm": {
+          "x": 8.69188,
+          "y": -109.93755
+        },
+        "status": "blocked",
+        "entryCollisions": [],
+        "seatedCollisions": [],
+        "pathCollisions": [
+          {
+            "obstacle": "revised-usb-impact-rib",
+            "minMm": [
+              -4.0,
+              -111.93755,
+              2.0
+            ],
+            "maxMm": [
+              -2.0,
+              -108.0,
+              7.0
+            ]
+          }
+        ],
+        "blockedOnlyInTransit": true
+      },
+      "usb-upper": {
+        "designator": "USB2",
+        "direction": "-X",
+        "positionMm": {
+          "x": 7.74446,
+          "y": -87.45855
+        },
+        "status": "clear",
+        "entryCollisions": [],
+        "seatedCollisions": [],
+        "pathCollisions": [],
+        "blockedOnlyInTransit": false
+      },
+      "top-cn1": {
+        "designator": "CN1",
+        "direction": "+Z",
+        "positionMm": {
+          "x": 62.96636124,
+          "y": -140.843
+        },
+        "status": "clear",
+        "entryCollisions": [],
+        "seatedCollisions": [],
+        "pathCollisions": [],
+        "blockedOnlyInTransit": false
+      },
+      "top-cn2": {
+        "designator": "CN2",
+        "direction": "+Z",
+        "positionMm": {
+          "x": 80.96375476,
+          "y": -140.84320828
+        },
+        "status": "clear",
+        "entryCollisions": [],
+        "seatedCollisions": [],
+        "pathCollisions": [],
+        "blockedOnlyInTransit": false
+      },
+      "south-jcom": {
+        "designator": "JCOM1",
+        "direction": "-Y",
+        "positionMm": {
+          "x": 40.64768096,
+          "y": -218.6523948
+        },
+        "status": "clear",
+        "entryCollisions": [],
+        "seatedCollisions": [],
+        "pathCollisions": [],
+        "blockedOnlyInTransit": false
+      }
+    },
+    "repaired": {
+      "usb-lower": {
+        "designator": "USB1",
+        "direction": "-X",
+        "positionMm": {
+          "x": 8.69188,
+          "y": -109.93755
+        },
+        "status": "clear",
+        "entryCollisions": [],
+        "seatedCollisions": [],
+        "pathCollisions": [],
+        "blockedOnlyInTransit": false
+      },
+      "usb-upper": {
+        "designator": "USB2",
+        "direction": "-X",
+        "positionMm": {
+          "x": 7.74446,
+          "y": -87.45855
+        },
+        "status": "clear",
+        "entryCollisions": [],
+        "seatedCollisions": [],
+        "pathCollisions": [],
+        "blockedOnlyInTransit": false
+      },
+      "top-cn1": {
+        "designator": "CN1",
+        "direction": "+Z",
+        "positionMm": {
+          "x": 62.96636124,
+          "y": -140.843
+        },
+        "status": "clear",
+        "entryCollisions": [],
+        "seatedCollisions": [],
+        "pathCollisions": [],
+        "blockedOnlyInTransit": false
+      },
+      "top-cn2": {
+        "designator": "CN2",
+        "direction": "+Z",
+        "positionMm": {
+          "x": 80.96375476,
+          "y": -140.84320828
+        },
+        "status": "clear",
+        "entryCollisions": [],
+        "seatedCollisions": [],
+        "pathCollisions": [],
+        "blockedOnlyInTransit": false
+      },
+      "south-jcom": {
+        "designator": "JCOM1",
+        "direction": "-Y",
+        "positionMm": {
+          "x": 40.64768096,
+          "y": -218.6523948
+        },
+        "status": "clear",
+        "entryCollisions": [],
+        "seatedCollisions": [],
+        "pathCollisions": [],
+        "blockedOnlyInTransit": false
+      }
+    }
+  },
+  "boardRecordCounts": {
+    "ACTIVE_LAYER": 1,
+    "ARC": 8,
+    "ATTR": 3512,
+    "CANVAS": 1,
+    "COMPONENT": 1066,
+    "ELE_PLACEHOLDER": 7989,
+    "FILL": 129,
+    "GROUP": 3,
+    "IMAGE": 1,
+    "LAYER": 117,
+    "LAYER_PHYS": 17,
+    "LINE": 37614,
+    "META": 1,
+    "NET": 1393,
+    "PAD_NET": 13145,
+    "PANELIZE": 1,
+    "POLY": 43,
+    "POUR": 94,
+    "POURED": 213,
+    "PREFERENCE": 1,
+    "PRIMITIVE": 38,
+    "REGION": 67,
+    "RULE": 29,
+    "RULE_SELECTOR": 1529,
+    "RULE_TEMPLATE": 1,
+    "SILK_OPTS": 2,
+    "STRING": 66,
+    "VIA": 4542
+  },
+  "revisedObstacleCount": 19,
+  "source": {
+    "kind": "saved-public-epcb2",
+    "project": "EasyEDA viewer X86-PC-eprj3",
+    "sourceUrl": "https://github.com/easyeda/easyeda-viewer/tree/main/samples/X86-PC-eprj3",
+    "licenseUrl": "https://github.com/easyeda/easyeda-viewer/blob/main/LICENSE",
+    "archiveBlobSha": "120714620cbaa6a25155a3eb98434df743b1bc78",
+    "pcbFile": "pcb/PCB.epcb2",
+    "pcbBytes": 38934586,
+    "schematicPageCount": 36,
+    "fixture": "Synthetic orthogonal enclosure; orientation and plug envelope are scenario inputs"
+  }
+}

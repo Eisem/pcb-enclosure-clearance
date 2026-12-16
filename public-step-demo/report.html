@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>接口插拔净空 · STEP 改版对比</title><style>
+:root{color-scheme:light;--ink:#1a2d29;--muted:#4f655e;--line:#ccd8d2;--paper:#fff;--page:#edf3ef;--red:#8a3028;--red-bg:#fae8e3;--green:#155d43;--green-bg:#e4f2e9}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--page);font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1040px;margin:0 auto;padding:34px 24px 46px}header{background:#143b34;color:#fff;border-radius:16px;padding:26px 34px;margin-bottom:22px}
+h1{font-size:clamp(28px,5vw,42px);letter-spacing:-.035em;margin:0}header p{margin:2px 0 0;color:#e1ebe5}
+section,article{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 25px}h2{font-size:18px;margin:0 0 12px}h3{font-size:20px;margin:4px 0 0;color:var(--red)}
+table{width:100%;min-width:465px;border-collapse:collapse;text-align:left}td,th{border-bottom:1px solid var(--line);padding:9px 10px}tbody tr:last-child>*{border-bottom:0}thead th{color:var(--muted);font-weight:600}
+small{display:block;color:var(--muted);font-weight:400;margin-top:2px}.badge{border-radius:5px;padding:2px 8px;font-size:13px;font-weight:650;white-space:nowrap}
+.clear{color:var(--green);background:var(--green-bg)}.blocked{color:var(--red);background:var(--red-bg)}.unknown{color:#694c09;background:#fbefcd}.scroll{overflow-x:auto}
+.comparisons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}.comparisons p{margin:4px 0 10px}.path{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:9px 0}
+.path span{border-radius:5px;background:var(--green-bg);color:var(--green);padding:4px 7px;text-align:center;font-size:13px}.path span.blocked{background:var(--red-bg);color:var(--red)}
+footer{border-top:1px solid var(--line);padding-top:9px;color:var(--muted);font-size:13px}.metadata{font-size:13px;color:var(--muted)}.metadata h2{color:var(--ink)}.metadata p{margin:4px 0}ul{margin:6px 0 0;padding-left:1.5em}code{overflow-wrap:anywhere}
+.note{margin:7px 0 0;padding-top:8px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+@media(max-width:650px){main{padding:16px}header,section,article{padding:16px}.comparisons{grid-template-columns:1fr}}
+@media print{body{background:white}main{padding:0}header{background:white;color:var(--ink);border:1px solid var(--line)}header p{color:var(--muted)}article,section{break-inside:avoid}}
+</style><style>.comparisons{grid-template-columns:1fr}</style></head>
+<body><main>
+<header><h1>接口插拔净空</h1><p>LibreVNA · EAGLE PCB 与配套外壳 STEP 改版对比</p></header>
+<section aria-labelledby="matrix"><h2 id="matrix">接口检查结果</h2>
+<div class="scroll"><table><thead><tr><th scope="col">接口</th><th scope="col">基准</th><th scope="col">仅改外壳</th></tr></thead><tbody><tr><th scope="row">J2 · 前侧 SMA<small>沿 -Y 拔出 16 mm</small></th><td><span class="badge clear">通过</span><small>(12.00, -1.90) mm</small></td><td><span class="badge clear">通过</span><small>(12.00, -1.90) mm</small></td></tr><tr><th scope="row">J3 · 前侧 SMA<small>沿 -Y 拔出 16 mm</small></th><td><span class="badge clear">通过</span><small>(110.00, -1.90) mm</small></td><td><span class="badge clear">通过</span><small>(110.00, -1.90) mm</small></td></tr><tr><th scope="row">J1 · 直流电源<small>沿 +Y 拔出 15 mm</small></th><td><span class="badge clear">通过</span><small>(56.00, 96.00) mm</small></td><td><span class="badge clear">通过</span><small>(56.00, 96.00) mm</small></td></tr><tr><th scope="row">J4 · USB-C<small>沿 +Y 拔出 15 mm</small></th><td><span class="badge clear">通过</span><small>(64.00, 88.10) mm</small></td><td><span class="badge blocked">受阻</span><small>(64.00, 88.10) mm</small></td></tr><tr><th scope="row">X2 · SMA 参考输出<small>沿 +Y 拔出 16 mm</small></th><td><span class="badge clear">通过</span><small>(95.00, 95.90) mm</small></td><td><span class="badge clear">通过</span><small>(95.00, 95.90) mm</small></td></tr><tr><th scope="row">X1 · SMA 参考输入<small>沿 +Y 拔出 16 mm</small></th><td><span class="badge clear">通过</span><small>(111.00, 95.90) mm</small></td><td><span class="badge clear">通过</span><small>(111.00, 95.90) mm</small></td></tr></tbody></table></div><p class="note">基准 J1 的路径和 1 个外壳包围盒相交。经 STEP 实体求交，路径通过。</p><p class="note">基准 J4 的路径和 1 个外壳包围盒相交。经 STEP 实体求交，路径通过。</p></section>
+<div class="comparisons"><article><h2>仅改外壳</h2><h3>J4 USB-C 新增干涉</h3><p>(64.00, 88.10) mm → (64.00, 88.10) mm</p><div class="path"><span class="blocked">插到底 <b>受阻</b></span><span class="blocked">行程 <b>受阻</b></span><span>拔出端 <b>通过</b></span></div><p>相交实体与体积 <code>UsbPortRib</code> (1.257 mm³)</p><p>干涉区域（PCB 坐标，mm） X 63–65 · Y 94–95.5 · Z 2.331–2.75</p><footer>PCB 同基准 · 元件改动 无<br>STEP 已更换 · 3 个实体</footer></article></div>
+<section class="metadata" aria-labelledby="alignment"><h2 id="alignment">数字输入与对齐</h2>
+<p>基准 PCB 590 个元件 · 42 对基准点 · 最大残差 0.1000 mm / 容限 0.15 mm</p>
+<p>CAD → PCB 平移 (0, 0, -1.569) mm。坐标以 PCB 毫米表示。检查以规定的插头包络和直线行程为准。</p>
+<p>PCB 含 4,717 段走线、2,853 条过孔记录。3 对上壳孔确定变换，上下壳共 42 个孔轴参与核验。最大偏差出现在 PCB 孔位 (119.5, 0.5) mm。</p><p>两片原始外壳和 PCB 在改版中沿用。USB-C 开口处挡筋净增 2.607 mm³ 实体。<a href="https://github.com/jankae/LibreVNA/tree/b282c4cd4013e26d8566828a3c194f533ce7b878/Hardware">原项目文件</a> <code>b282c4cd4013</code></p><ul><li>基准 · PCB <code>VNA.brd</code> <code>62c1733e9393</code> · STEP <code>BottomShield.step + TopShield.step</code> <code>9196f66b5f00</code></li><li>仅改外壳 · PCB <code>VNA.brd</code> <code>62c1733e9393</code> · STEP <code>BottomShield.step + TopShield.step + UsbPortRib.step</code> <code>b93bc47ef33b</code></li></ul></section>
+</main></body></html>

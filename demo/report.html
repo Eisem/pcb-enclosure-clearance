@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>J1 · 装配净空回归</title>
+<style>
+:root { color-scheme: dark; --page: #111923; --panel: #1b2734; --line: #354454; --text: #eff4f8; --muted: #b7c7d4; --blue: #7bc5f3; --green: #8fe2b5; --red: #ff9aa1; --amber: #f0bc72; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--text); font: 16px/1.55 "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+main { max-width: 1220px; padding: 44px 30px 34px; margin: auto; }
+header { border-bottom: 1px solid var(--line); padding-bottom: 26px; }
+.meta, .scale, footer { color: var(--muted); font-size: 13px; }
+h1 { margin: 5px 0 10px; font-size: clamp(28px, 5vw, 42px); line-height: 1.2; letter-spacing: -.025em; }
+header p, footer p { margin: 6px 0; }
+.summary { font-size: 17px; }
+.cards { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); margin: 22px 0 14px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; min-width: 0; }
+.card-head { display: flex; align-items: center; gap: 12px; justify-content: space-between; margin-bottom: 12px; }
+h2 { margin: 0; font-size: 19px; }
+.state { font-size: 14px; color: var(--green); }
+.blocked .state { color: var(--red); }
+.unknown .state { color: var(--amber); }
+.plot { height: 192px; border: 1px solid var(--line); border-radius: 5px; position: relative; background-color: #111a24; background-image: linear-gradient(#25313f 1px, transparent 1px), linear-gradient(90deg, #25313f 1px, transparent 1px); background-size: 20px 20px; }
+.shape { position: absolute; }
+.travel { background: #4ba5d33a; border: 1px solid var(--blue); }
+.obstacle { background: #b5773770; border: 1px solid var(--amber); }
+.entry, .seated { border: 1px dashed #cbeafd; }
+.seated { border-style: solid; }
+.intersection { background: repeating-linear-gradient(135deg, #ea6573, #ea6573 3px, #351c25 3px, #351c25 6px); border: 1px solid var(--red); }
+.axis-z, .axis-x { position: absolute; color: var(--muted); font: 12px monospace; }
+.axis-z { top: 7px; left: 8px; }.axis-x { bottom: 7px; right: 8px; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 18px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 13px; }
+.legend span { display: inline-block; width: 11px; height: 11px; margin-right: 5px; }
+.card p { margin: 7px 0; }.card ul { margin: 7px 0 0; padding-left: 20px; color: var(--red); }
+.incomplete:empty { display: none; }
+footer { border-top: 1px solid var(--line); margin-top: 24px; padding-top: 12px; }
+code, strong { overflow-wrap: anywhere; }
+@media (max-width: 560px) { main { padding: 24px 14px; } }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <p class="meta">嘉立创 EDA · 嘉立创 CLI 现场采集</p>
+  <h1>J1 装配净空回归</h1>
+  <p class="summary">初始位置通过。改版后仅在插拔路径中段发生干涉。恢复位置后复验通过。</p>
+  <p class="meta">4.1.128.eafc08c8 · clearance-demo-d6e8bd9b80</p>
+</header>
+<ul class="legend" aria-label="投影图例">
+  <li><span class="travel"></span>插拔扫掠空间</li>
+  <li><span class="obstacle"></span>虚拟障碍物</li>
+  <li><span class="entry"></span>插入前位置</li>
+  <li><span class="seated"></span>插合位置</li>
+  <li><span class="intersection"></span>三维交集</li>
+</ul>
+<section class="cards" aria-label="版本对比"><article class="card clear"><div class="card-head"><h2>移动前</h2><b class="state">全程通过</b></div><div class="plot" role="img" aria-label="装配路径的 X–Z 投影"><span class="shape travel" style="left:9.921%;bottom:11.111%;width:29.762%;height:77.778%" title="插拔路径占用空间"></span><span class="shape obstacle" style="left:65.972%;bottom:44.444%;width:19.841%;height:5.556%" title="virtual-rib"></span><span class="shape seated" style="left:9.921%;bottom:11.111%;width:29.762%;height:22.222%" title="插合位置"></span><span class="shape entry" style="left:9.921%;bottom:66.667%;width:29.762%;height:22.222%" title="插入前位置"></span><span class="axis-z">Z ↑</span><span class="axis-x">X →</span></div><p class="scale">X 7.7–27.86 mm · Z 1–19 mm</p><p>位号参考点 <strong>(12.70, 20.32) mm</strong></p><p>起点 畅通 · 终点 畅通</p></article><article class="card blocked"><div class="card-head"><h2>移动后</h2><b class="state">路径受阻</b></div><div class="plot" role="img" aria-label="装配路径的 X–Z 投影"><span class="shape travel" style="left:60.317%;bottom:11.111%;width:29.762%;height:77.778%" title="插拔路径占用空间"></span><span class="shape obstacle" style="left:65.972%;bottom:44.444%;width:19.841%;height:5.556%" title="virtual-rib"></span><span class="shape seated" style="left:60.317%;bottom:11.111%;width:29.762%;height:22.222%" title="插合位置"></span><span class="shape entry" style="left:60.317%;bottom:66.667%;width:29.762%;height:22.222%" title="插入前位置"></span><span class="shape intersection" style="left:65.972%;bottom:44.444%;width:19.841%;height:5.556%" title="实际三维交集"></span><span class="axis-z">Z ↑</span><span class="axis-x">X →</span></div><p class="scale">X 7.7–27.86 mm · Z 1–19 mm</p><p>位号参考点 <strong>(22.86, 16.51) mm</strong></p><p>起点 畅通 · 终点 畅通</p><ul><li><b>virtual-rib</b> 在 Z 9–10 mm 处与路径重叠</li></ul></article><article class="card clear"><div class="card-head"><h2>修复后</h2><b class="state">全程通过</b></div><div class="plot" role="img" aria-label="装配路径的 X–Z 投影"><span class="shape travel" style="left:9.921%;bottom:11.111%;width:29.762%;height:77.778%" title="插拔路径占用空间"></span><span class="shape obstacle" style="left:65.972%;bottom:44.444%;width:19.841%;height:5.556%" title="virtual-rib"></span><span class="shape seated" style="left:9.921%;bottom:11.111%;width:29.762%;height:22.222%" title="插合位置"></span><span class="shape entry" style="left:9.921%;bottom:66.667%;width:29.762%;height:22.222%" title="插入前位置"></span><span class="axis-z">Z ↑</span><span class="axis-x">X →</span></div><p class="scale">X 7.7–27.86 mm · Z 1–19 mm</p><p>位号参考点 <strong>(12.70, 20.32) mm</strong></p><p>起点 畅通 · 终点 畅通</p></article></section>
+<section class="incomplete" aria-label="资料缺失"><article class="card unknown"><div class="card-head"><h2>资料缺失</h2><b class="state">无法判定</b></div><p>缺少 <code>EDA.yMil</code>，已暂停判定。</p></article></section>
+<footer>
+  <p>图示为共用比例的 X–Z 投影。实际干涉由三轴交集决定。坐标、挡筋及插拔行程采用数字测试配置。</p>
+  <p>判定范围为顶层、0° 连接器及其沿 Z 轴平移的长方体包络。</p>
+</footer>
+</main>
+</body>
+</html>

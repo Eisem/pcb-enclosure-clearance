@@ -1,0 +1,923 @@
+{
+  "project": "LibreVNA",
+  "upstreamCommit": "b282c4cd4013e26d8566828a3c194f533ce7b878",
+  "upstreamUrl": "https://github.com/jankae/LibreVNA/tree/b282c4cd4013e26d8566828a3c194f533ce7b878/Hardware",
+  "pcbComponentCount": 590,
+  "pcbRecordCounts": {
+    "vias": 2853,
+    "tracks": 4717
+  },
+  "alignment": {
+    "rotationCadToPcb": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "translationMm": [
+      0.0,
+      0.0,
+      -1.569
+    ],
+    "toleranceMm": 0.15,
+    "datumCount": 42,
+    "datumResidualsMm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "maxResidualMm": 0.1,
+    "fitDatumCount": 3,
+    "observations": [
+      {
+        "part": "top",
+        "pcbMm": [
+          2.5,
+          0.5,
+          0
+        ],
+        "cadMm": [
+          2.5,
+          0.5,
+          1.569
+        ],
+        "residualMm": 0.0
+      },
+      {
+        "part": "top",
+        "pcbMm": [
+          2.5,
+          28.5,
+          0
+        ],
+        "cadMm": [
+          2.5,
+          28.5,
+          1.569
+        ],
+        "residualMm": 0.0
+      },
+      {
+        "part": "top",
+        "pcbMm": [
+          2.5,
+          57.5,
+          0
+        ],
+        "cadMm": [
+          2.5,
+          57.5,
+          1.569
+        ],
+        "residualMm": 0.0
+      },
+      {
+        "part": "top",
+        "pcbMm": [
+          2.5,
+          93.5,
+          0
+        ],
+        "cadMm": [
+          2.5,
+          93.5,
+          1.569
+        ],
+        "residualMm": 0.0
+      },
+      {
+        "part": "top",
+        "pcbMm": [
+          24.0,
+          28.5,
+          0
+        ],
+        "cadMm": [
+          24.0,
+          28.5,
+          1.569
+        ],
+        "residualMm": 0.0
+      },
+      {
+        "part": "top",
+        "pcbMm": [
+          26.5,
+          48.0,
+          0
+        ],
+        "cadMm": [
+          26.5,
+          48.0,
+          1.569
+        ],
+        "residualMm": 0.0
+      },
+      {
+        "part": "top",
+        "pcbMm": [
+          32.5,
+          13.5,
+          0
+        ],
+        "cadMm": [
+          32.5,
+          13.5,
+          1.569
+        ],
+        "residualMm": 0.0
+      },
+      {
+        "part": "top",
+        "pcbMm": [
+          44.0,
+          0.5,
+          0
+        ],
+        "cadMm": [
+          44.0,
+          0.5,
+          1.569
+        ],
+        "residualMm": 0.0
+      },
+      {
+        "part": "top",
+        "pcbMm": [
+          50.0,
+          10.0,
+          0
+        ],
+        "cadMm": [
+          50.0,
+          10.0,
+          1.569
+        ],
+        "residualMm": 0.0
+      },
+      {
+        "part": "top",
+        "pcbMm": [
+          55.5,
+          30.5,
+          0
+        ],
+        "cadMm": [
+          55.5,
+          30.5,
+          1.569
+        ],
+        "residualMm": 0.0
+      },
+      {
+        "part": "top",
+        "pcbMm": [
+          61.5,
+          42.5,
+          0
+        ],
+        "cadMm": [
+          61.5,
+          42.5,
+          1.569
+        ],
+        "residualMm": 0.0
+      },
+      {
+        "part": "top",
+        "pcbMm": [
+          70.5,
+          10.0,
+          0
+        ],
+        "cadMm": [
+          70.5,
+          10.0,
+          1.569
+        ],
+        "residualMm": 0.0
+      },
+      {
+        "part": "top",
+        "pcbMm": [
+          70.5,
+          32.5,
+          0
+        ],
+        "cadMm": [
+          70.5,
+          32.5,
+          1.569
+        ],
+        "residualMm": 0.0
+      },
+      {
+        "part": "top",
+        "pcbMm": [
+          78.0,
+          0.5,
+          0
+        ],
+        "cadMm": [
+          78.0,
+          0.5,
+          1.569
+        ],
+        "residualMm": 0.0
+      },
+      {
+        "part": "top",
+        "pcbMm": [
+          95.5,
+          12.5,
+          0
+        ],
+        "cadMm": [
+          95.5,
+          12.5,
+          1.569
+        ],
+        "residualMm": 0.0
+      },
+      {
+        "part": "top",
+        "pcbMm": [
+          97.5,
+          62.5,
+          0
+        ],
+        "cadMm": [
+          97.5,
+          62.5,
+          1.569
+        ],
+        "residualMm": 0.0
+      },
+      {
+        "part": "top",
+        "pcbMm": [
+          107.5,
+          35.5,
+          0
+        ],
+        "cadMm": [
+          107.5,
+          35.5,
+          1.569
+        ],
+        "residualMm": 0.0
+      },
+      {
+        "part": "top",
+        "pcbMm": [
+          119.5,
+          0.5,
+          0
+        ],
+        "cadMm": [
+          119.5,
+          0.6,
+          1.569
+        ],
+        "residualMm": 0.1
+      },
+      {
+        "part": "top",
+        "pcbMm": [
+          119.5,
+          21.5,
+          0
+        ],
+        "cadMm": [
+          119.5,
+          21.5,
+          1.569
+        ],
+        "residualMm": 0.0
+      },
+      {
+        "part": "top",
+        "pcbMm": [
+          119.5,
+          63.5,
+          0
+        ],
+        "cadMm": [
+          119.5,
+          63.5,
+          1.569
+        ],
+        "residualMm": 0.0
+      },
+      {
+        "part": "top",
+        "pcbMm": [
+          119.5,
+          93.5,
+          0
+        ],
+        "cadMm": [
+          119.5,
+          93.5,
+          1.569
+        ],
+        "residualMm": 0.0
+      },
+      {
+        "part": "bottom",
+        "pcbMm": [
+          2.5,
+          0.5,
+          -1.569
+        ],
+        "cadMm": [
+          2.5,
+          0.5,
+          0.0
+        ],
+        "residualMm": 0.0
+      },
+      {
+        "part": "bottom",
+        "pcbMm": [
+          2.5,
+          28.5,
+          -1.569
+        ],
+        "cadMm": [
+          2.5,
+          28.5,
+          0.0
+        ],
+        "residualMm": 0.0
+      },
+      {
+        "part": "bottom",
+        "pcbMm": [
+          2.5,
+          57.5,
+          -1.569
+        ],
+        "cadMm": [
+          2.5,
+          57.5,
+          0.0
+        ],
+        "residualMm": 0.0
+      },
+      {
+        "part": "bottom",
+        "pcbMm": [
+          2.5,
+          93.5,
+          -1.569
+        ],
+        "cadMm": [
+          2.5,
+          93.5,
+          0.0
+        ],
+        "residualMm": 0.0
+      },
+      {
+        "part": "bottom",
+        "pcbMm": [
+          24.0,
+          28.5,
+          -1.569
+        ],
+        "cadMm": [
+          24.0,
+          28.5,
+          0.0
+        ],
+        "residualMm": 0.0
+      },
+      {
+        "part": "bottom",
+        "pcbMm": [
+          26.5,
+          48.0,
+          -1.569
+        ],
+        "cadMm": [
+          26.5,
+          48.0,
+          0.0
+        ],
+        "residualMm": 0.0
+      },
+      {
+        "part": "bottom",
+        "pcbMm": [
+          32.5,
+          13.5,
+          -1.569
+        ],
+        "cadMm": [
+          32.5,
+          13.5,
+          0.0
+        ],
+        "residualMm": 0.0
+      },
+      {
+        "part": "bottom",
+        "pcbMm": [
+          44.0,
+          0.5,
+          -1.569
+        ],
+        "cadMm": [
+          44.0,
+          0.5,
+          0.0
+        ],
+        "residualMm": 0.0
+      },
+      {
+        "part": "bottom",
+        "pcbMm": [
+          50.0,
+          10.0,
+          -1.569
+        ],
+        "cadMm": [
+          50.0,
+          10.0,
+          0.0
+        ],
+        "residualMm": 0.0
+      },
+      {
+        "part": "bottom",
+        "pcbMm": [
+          55.5,
+          30.5,
+          -1.569
+        ],
+        "cadMm": [
+          55.5,
+          30.5,
+          0.0
+        ],
+        "residualMm": 0.0
+      },
+      {
+        "part": "bottom",
+        "pcbMm": [
+          61.5,
+          42.5,
+          -1.569
+        ],
+        "cadMm": [
+          61.5,
+          42.5,
+          0.0
+        ],
+        "residualMm": 0.0
+      },
+      {
+        "part": "bottom",
+        "pcbMm": [
+          70.5,
+          10.0,
+          -1.569
+        ],
+        "cadMm": [
+          70.5,
+          10.0,
+          0.0
+        ],
+        "residualMm": 0.0
+      },
+      {
+        "part": "bottom",
+        "pcbMm": [
+          70.5,
+          32.5,
+          -1.569
+        ],
+        "cadMm": [
+          70.5,
+          32.5,
+          0.0
+        ],
+        "residualMm": 0.0
+      },
+      {
+        "part": "bottom",
+        "pcbMm": [
+          78.0,
+          0.5,
+          -1.569
+        ],
+        "cadMm": [
+          78.0,
+          0.5,
+          0.0
+        ],
+        "residualMm": 0.0
+      },
+      {
+        "part": "bottom",
+        "pcbMm": [
+          95.5,
+          12.5,
+          -1.569
+        ],
+        "cadMm": [
+          95.5,
+          12.5,
+          0.0
+        ],
+        "residualMm": 0.0
+      },
+      {
+        "part": "bottom",
+        "pcbMm": [
+          97.5,
+          62.5,
+          -1.569
+        ],
+        "cadMm": [
+          97.5,
+          62.5,
+          0.0
+        ],
+        "residualMm": 0.0
+      },
+      {
+        "part": "bottom",
+        "pcbMm": [
+          107.5,
+          35.5,
+          -1.569
+        ],
+        "cadMm": [
+          107.5,
+          35.5,
+          0.0
+        ],
+        "residualMm": 0.0
+      },
+      {
+        "part": "bottom",
+        "pcbMm": [
+          119.5,
+          0.5,
+          -1.569
+        ],
+        "cadMm": [
+          119.5,
+          0.6,
+          0.0
+        ],
+        "residualMm": 0.1
+      },
+      {
+        "part": "bottom",
+        "pcbMm": [
+          119.5,
+          21.5,
+          -1.569
+        ],
+        "cadMm": [
+          119.5,
+          21.5,
+          0.0
+        ],
+        "residualMm": 0.0
+      },
+      {
+        "part": "bottom",
+        "pcbMm": [
+          119.5,
+          63.5,
+          -1.569
+        ],
+        "cadMm": [
+          119.5,
+          63.5,
+          0.0
+        ],
+        "residualMm": 0.0
+      },
+      {
+        "part": "bottom",
+        "pcbMm": [
+          119.5,
+          93.5,
+          -1.569
+        ],
+        "cadMm": [
+          119.5,
+          93.5,
+          0.0
+        ],
+        "residualMm": 0.0
+      }
+    ]
+  },
+  "addedEnclosureVolumeMm3": 2.607,
+  "cases": {
+    "baseline": {
+      "pcb": {
+        "file": "VNA.brd",
+        "sha256": "62c1733e939390b8cd057ecd9334bafbe1cbc4318d9753e87e568d0442b3edb0"
+      },
+      "shell": {
+        "file": "BottomShield.step + TopShield.step",
+        "sha256": "9196f66b5f00ef816fb05d0812bd50049611df2368477076dec2c3e609ac947f",
+        "parts": [
+          {
+            "file": "BottomShield.step",
+            "sha256": "b8338e929fb0b476b67f1c4af37d734ee7a6ed59b62a0744c5b214ce9b95c9c5"
+          },
+          {
+            "file": "TopShield.step",
+            "sha256": "5e2c7fa0e2d3be08158cdda7352f6546e80dd81ac7b170b7c4be0a6af5b533ac"
+          }
+        ]
+      },
+      "modifiedDesignators": [],
+      "solidCount": 2,
+      "checks": {
+        "port-1": {
+          "designator": "J2",
+          "direction": "-Y",
+          "withdrawalMm": 16.0,
+          "label": "前侧 SMA",
+          "status": "clear",
+          "positionMm": {
+            "x": 12.0,
+            "y": -1.9
+          },
+          "pathCollisions": [],
+          "entryCollisions": [],
+          "seatedCollisions": [],
+          "pathCandidateSolids": [],
+          "blockedOnlyInTransit": false
+        },
+        "port-2": {
+          "designator": "J3",
+          "direction": "-Y",
+          "withdrawalMm": 16.0,
+          "label": "前侧 SMA",
+          "status": "clear",
+          "positionMm": {
+            "x": 110.0,
+            "y": -1.9
+          },
+          "pathCollisions": [],
+          "entryCollisions": [],
+          "seatedCollisions": [],
+          "pathCandidateSolids": [],
+          "blockedOnlyInTransit": false
+        },
+        "dc": {
+          "designator": "J1",
+          "direction": "+Y",
+          "withdrawalMm": 15.0,
+          "label": "直流电源",
+          "status": "clear",
+          "positionMm": {
+            "x": 56.0,
+            "y": 96.0
+          },
+          "pathCollisions": [],
+          "entryCollisions": [],
+          "seatedCollisions": [],
+          "pathCandidateSolids": [
+            "TopShield"
+          ],
+          "blockedOnlyInTransit": false
+        },
+        "usb": {
+          "designator": "J4",
+          "direction": "+Y",
+          "withdrawalMm": 15.0,
+          "label": "USB-C",
+          "status": "clear",
+          "positionMm": {
+            "x": 64.0,
+            "y": 88.1
+          },
+          "pathCollisions": [],
+          "entryCollisions": [],
+          "seatedCollisions": [],
+          "pathCandidateSolids": [
+            "TopShield"
+          ],
+          "blockedOnlyInTransit": false
+        },
+        "reference-out": {
+          "designator": "X2",
+          "direction": "+Y",
+          "withdrawalMm": 16.0,
+          "label": "SMA 参考输出",
+          "status": "clear",
+          "positionMm": {
+            "x": 95.0,
+            "y": 95.9
+          },
+          "pathCollisions": [],
+          "entryCollisions": [],
+          "seatedCollisions": [],
+          "pathCandidateSolids": [],
+          "blockedOnlyInTransit": false
+        },
+        "reference-in": {
+          "designator": "X1",
+          "direction": "+Y",
+          "withdrawalMm": 16.0,
+          "label": "SMA 参考输入",
+          "status": "clear",
+          "positionMm": {
+            "x": 111.0,
+            "y": 95.9
+          },
+          "pathCollisions": [],
+          "entryCollisions": [],
+          "seatedCollisions": [],
+          "pathCandidateSolids": [],
+          "blockedOnlyInTransit": false
+        }
+      },
+      "newlyBlockedChecks": []
+    },
+    "shell-only": {
+      "pcb": {
+        "file": "VNA.brd",
+        "sha256": "62c1733e939390b8cd057ecd9334bafbe1cbc4318d9753e87e568d0442b3edb0"
+      },
+      "shell": {
+        "file": "BottomShield.step + TopShield.step + UsbPortRib.step",
+        "sha256": "b93bc47ef33b1ca35b64910360a3d353ad61da0bb3371b3e327f65cffaeb17b0",
+        "parts": [
+          {
+            "file": "BottomShield.step",
+            "sha256": "b8338e929fb0b476b67f1c4af37d734ee7a6ed59b62a0744c5b214ce9b95c9c5"
+          },
+          {
+            "file": "TopShield.step",
+            "sha256": "5e2c7fa0e2d3be08158cdda7352f6546e80dd81ac7b170b7c4be0a6af5b533ac"
+          },
+          {
+            "file": "UsbPortRib.step",
+            "sha256": "41a27b69e4376543432651420641e0e060d1974f65aa830858a2bb05cd26ec6a"
+          }
+        ]
+      },
+      "modifiedDesignators": [],
+      "solidCount": 3,
+      "checks": {
+        "port-1": {
+          "designator": "J2",
+          "direction": "-Y",
+          "withdrawalMm": 16.0,
+          "label": "前侧 SMA",
+          "status": "clear",
+          "positionMm": {
+            "x": 12.0,
+            "y": -1.9
+          },
+          "pathCollisions": [],
+          "entryCollisions": [],
+          "seatedCollisions": [],
+          "pathCandidateSolids": [],
+          "blockedOnlyInTransit": false
+        },
+        "port-2": {
+          "designator": "J3",
+          "direction": "-Y",
+          "withdrawalMm": 16.0,
+          "label": "前侧 SMA",
+          "status": "clear",
+          "positionMm": {
+            "x": 110.0,
+            "y": -1.9
+          },
+          "pathCollisions": [],
+          "entryCollisions": [],
+          "seatedCollisions": [],
+          "pathCandidateSolids": [],
+          "blockedOnlyInTransit": false
+        },
+        "dc": {
+          "designator": "J1",
+          "direction": "+Y",
+          "withdrawalMm": 15.0,
+          "label": "直流电源",
+          "status": "clear",
+          "positionMm": {
+            "x": 56.0,
+            "y": 96.0
+          },
+          "pathCollisions": [],
+          "entryCollisions": [],
+          "seatedCollisions": [],
+          "pathCandidateSolids": [
+            "TopShield"
+          ],
+          "blockedOnlyInTransit": false
+        },
+        "usb": {
+          "designator": "J4",
+          "direction": "+Y",
+          "withdrawalMm": 15.0,
+          "label": "USB-C",
+          "status": "blocked",
+          "positionMm": {
+            "x": 64.0,
+            "y": 88.1
+          },
+          "pathCollisions": [
+            {
+              "solid": "UsbPortRib",
+              "overlapVolumeMm3": 1.257,
+              "minMm": [
+                63.0,
+                94.0,
+                2.331
+              ],
+              "maxMm": [
+                65.0,
+                95.5,
+                2.75
+              ]
+            }
+          ],
+          "entryCollisions": [],
+          "seatedCollisions": [
+            {
+              "solid": "UsbPortRib",
+              "overlapVolumeMm3": 1.257,
+              "minMm": [
+                63.0,
+                94.0,
+                2.331
+              ],
+              "maxMm": [
+                65.0,
+                95.5,
+                2.75
+              ]
+            }
+          ],
+          "pathCandidateSolids": [
+            "TopShield",
+            "UsbPortRib"
+          ],
+          "blockedOnlyInTransit": false
+        },
+        "reference-out": {
+          "designator": "X2",
+          "direction": "+Y",
+          "withdrawalMm": 16.0,
+          "label": "SMA 参考输出",
+          "status": "clear",
+          "positionMm": {
+            "x": 95.0,
+            "y": 95.9
+          },
+          "pathCollisions": [],
+          "entryCollisions": [],
+          "seatedCollisions": [],
+          "pathCandidateSolids": [],
+          "blockedOnlyInTransit": false
+        },
+        "reference-in": {
+          "designator": "X1",
+          "direction": "+Y",
+          "withdrawalMm": 16.0,
+          "label": "SMA 参考输入",
+          "status": "clear",
+          "positionMm": {
+            "x": 111.0,
+            "y": 95.9
+          },
+          "pathCollisions": [],
+          "entryCollisions": [],
+          "seatedCollisions": [],
+          "pathCandidateSolids": [],
+          "blockedOnlyInTransit": false
+        }
+      },
+      "newlyBlockedChecks": [
+        "usb"
+      ]
+    }
+  }
+}

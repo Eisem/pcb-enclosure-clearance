@@ -1,0 +1,19 @@
+{
+  "checks": [
+    {
+      "id": "top-service", "designator": "J1", "rotationDeg": 0,
+      "withdrawalDirection": "+Z", "withdrawalMm": 14,
+      "plugAtSeatMm": {"minMm": [-3, -2, 3], "maxMm": [3, 2, 7]}
+    },
+    {
+      "id": "east-side", "designator": "J2", "rotationDeg": 0,
+      "withdrawalDirection": "+X", "withdrawalMm": 20,
+      "plugAtSeatMm": {"minMm": [-3, -2, 2], "maxMm": [3, 2, 6]}
+    },
+    {
+      "id": "south-side", "designator": "J3", "rotationDeg": 90,
+      "withdrawalDirection": "-Y", "withdrawalMm": 18,
+      "plugAtSeatMm": {"minMm": [-3, -2, 2], "maxMm": [3, 2, 6]}
+    }
+  ]
+}

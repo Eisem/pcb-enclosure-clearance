@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "value": {
+    "pcbId": "46bb5ef810b36c38",
+    "primitiveId": "1a7de38755c0b1d4",
+    "designator": "J1",
+    "supplierId": "C158012",
+    "xMil": 900,
+    "yMil": 650,
+    "rotationDeg": 0,
+    "layer": 1
+  },
+  "logs": [],
+  "durationMs": 34
+}

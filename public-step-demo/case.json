@@ -1,0 +1,55 @@
+{
+  "project": "LibreVNA",
+  "upstreamCommit": "b282c4cd4013e26d8566828a3c194f533ce7b878",
+  "upstreamBlobIds": {
+    "VNA.brd": "36d9d610d7cb00c08f7bbd9ed1ff02bc205c0a81",
+    "TopShield.step": "04c4f63e1bcd5db37a910ac7cc8abb6ac3f85573",
+    "BottomShield.step": "38d7bfab87be1bbf9cee750a1dd60278eddfe88b",
+    "LICENSE.txt": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7"
+  },
+  "alignment": {
+    "toleranceMm": 0.15,
+    "boardMountDrillMm": 3.2,
+    "boardSeatingGapMm": 1.569,
+    "topHoleRadiusMm": 1.2645,
+    "bottomHoleRadiusMm": 1.6,
+    "fitPairs": [
+      {"pcbXYMm": [2.5, 0.5], "cadXYMm": [2.5, 0.5]},
+      {"pcbXYMm": [119.5, 93.5], "cadXYMm": [119.5, 93.5]},
+      {"pcbXYMm": [2.5, 93.5], "cadXYMm": [2.5, 93.5]}
+    ]
+  },
+  "addedRibCadMm": {"minMm": [63, 94, 3.9], "maxMm": [65, 95.5, 5.2]},
+  "checks": [
+    {
+      "id": "port-1", "designator": "J2", "label": "前侧 SMA", "rotationDeg": 90,
+      "withdrawalDirection": "-Y", "withdrawalMm": 16,
+      "plugAtSeatMm": {"minMm": [-4, -19, -4.8], "maxMm": [4, -4.5, 3.2]}
+    },
+    {
+      "id": "port-2", "designator": "J3", "label": "前侧 SMA", "rotationDeg": 90,
+      "withdrawalDirection": "-Y", "withdrawalMm": 16,
+      "plugAtSeatMm": {"minMm": [-4, -19, -4.8], "maxMm": [4, -4.5, 3.2]}
+    },
+    {
+      "id": "dc", "designator": "J1", "label": "直流电源", "rotationDeg": 180,
+      "withdrawalDirection": "+Y", "withdrawalMm": 15,
+      "plugAtSeatMm": {"minMm": [-6.5, -4, 1], "maxMm": [-2, 7, 4.5]}
+    },
+    {
+      "id": "usb", "designator": "J4", "label": "USB-C", "rotationDeg": 180,
+      "withdrawalDirection": "+Y", "withdrawalMm": 15,
+      "plugAtSeatMm": {"minMm": [-4.125, 1.9, 0.35], "maxMm": [4.125, 8.5, 2.75]}
+    },
+    {
+      "id": "reference-out", "designator": "X2", "label": "SMA 参考输出", "rotationDeg": 270,
+      "withdrawalDirection": "+Y", "withdrawalMm": 16,
+      "plugAtSeatMm": {"minMm": [-4, 4.5, -4.8], "maxMm": [4, 19, 3.2]}
+    },
+    {
+      "id": "reference-in", "designator": "X1", "label": "SMA 参考输入", "rotationDeg": 270,
+      "withdrawalDirection": "+Y", "withdrawalMm": 16,
+      "plugAtSeatMm": {"minMm": [-4, 4.5, -4.8], "maxMm": [4, 19, 3.2]}
+    }
+  ]
+}

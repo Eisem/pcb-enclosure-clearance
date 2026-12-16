@@ -1,0 +1,36 @@
+{
+  "name": "控制板 · 分段壳体与多接口装配",
+  "obstacles": [
+    {"id": "west-wall", "minMm": [-4, -4, -1], "maxMm": [-2, 74, 16]},
+    {"id": "north-wall", "minMm": [-2, 72, -1], "maxMm": [98, 74, 16]},
+    {"id": "south-wall-left", "minMm": [-2, -4, -1], "maxMm": [46, -2, 16]},
+    {"id": "south-wall-right", "minMm": [63, -4, -1], "maxMm": [98, -2, 16]},
+    {"id": "east-wall-lower", "minMm": [95, -2, -1], "maxMm": [98, 20, 16]},
+    {"id": "east-wall-upper", "minMm": [95, 36, -1], "maxMm": [98, 72, 16]},
+    {"id": "post-sw", "minMm": [7, 7, 0], "maxMm": [12, 12, 9]},
+    {"id": "post-nw", "minMm": [7, 60, 0], "maxMm": [12, 65, 9]},
+    {"id": "post-ne", "minMm": [84, 59, 0], "maxMm": [89, 64, 9]},
+    {"id": "post-se", "minMm": [83, 9, 0], "maxMm": [88, 14, 9]},
+    {"id": "service-bridge", "minMm": [36, 39, 12], "maxMm": [66, 42, 15]},
+    {"id": "bridge-support", "minMm": [35, 38, 0], "maxMm": [38, 43, 12]},
+    {"id": "side-rib", "minMm": [79, 30, 2], "maxMm": [81, 34, 7]},
+    {"id": "base", "minMm": [-2, -2, -3], "maxMm": [95, 72, 0]}
+  ],
+  "checks": [
+    {
+      "id": "top-service", "designator": "J1", "rotationDeg": 0,
+      "withdrawalDirection": "+Z", "withdrawalMm": 14,
+      "plugAtSeatMm": {"minMm": [-3, -2, 3], "maxMm": [3, 2, 7]}
+    },
+    {
+      "id": "east-side", "designator": "J2", "rotationDeg": 0,
+      "withdrawalDirection": "+X", "withdrawalMm": 20,
+      "plugAtSeatMm": {"minMm": [-3, -2, 2], "maxMm": [3, 2, 6]}
+    },
+    {
+      "id": "south-side", "designator": "J3", "rotationDeg": 90,
+      "withdrawalDirection": "-Y", "withdrawalMm": 18,
+      "plugAtSeatMm": {"minMm": [-3, -2, 2], "maxMm": [3, 2, 6]}
+    }
+  ]
+}

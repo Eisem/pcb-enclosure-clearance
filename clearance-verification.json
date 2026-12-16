@@ -1,0 +1,41 @@
+{
+  "designator": "J1",
+  "motion": "Insert along -Z, withdraw along +Z",
+  "before": {
+    "positionMm": {
+      "x": 12.7,
+      "y": 20.32
+    },
+    "status": "clear",
+    "entryCollisions": [],
+    "seatedCollisions": [],
+    "pathCollisions": [],
+    "blockedOnlyInTransit": false
+  },
+  "after": {
+    "positionMm": {
+      "x": 22.86,
+      "y": 16.51
+    },
+    "status": "blocked",
+    "entryCollisions": [],
+    "seatedCollisions": [],
+    "pathCollisions": [
+      {
+        "obstacle": "virtual-rib",
+        "minMm": [
+          21.0,
+          15.0,
+          9.0
+        ],
+        "maxMm": [
+          25.0,
+          18.51,
+          10.0
+        ]
+      }
+    ],
+    "blockedOnlyInTransit": true
+  },
+  "regression": true
+}

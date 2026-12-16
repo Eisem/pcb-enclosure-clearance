@@ -1,0 +1,22 @@
+name: Offline clearance regression
+on: [push, pull_request]
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install pytest -r requirements-step.txt
+      - run: python -B -m pytest -q -p no:cacheprovider
+      - run: python -B run_clearance.py replay --out artifacts
+      - run: python -B multi_clearance.py replay --verify-demo --out artifacts/side
+      - run: python -B multi_clearance.py reference --out artifacts/reference
+      - run: python -B step_clearance.py --verify-demo --out artifacts/step
+      - run: python -B public_step_clearance.py --out artifacts/librevna
+      - uses: actions/upload-artifact@v4
+        with:
+          name: clearance-report
+          path: artifacts/

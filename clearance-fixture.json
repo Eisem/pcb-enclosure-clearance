@@ -1,0 +1,15 @@
+{
+  "designator": "J1",
+  "plugAtSeatMmRelativeToJ1": {
+    "minMm": [-3, -2, 3],
+    "maxMm": [3, 2, 7]
+  },
+  "withdrawalMm": 10,
+  "obstacles": [
+    {
+      "id": "virtual-rib",
+      "minMm": [21, 15, 9],
+      "maxMm": [25, 19, 10]
+    }
+  ]
+}

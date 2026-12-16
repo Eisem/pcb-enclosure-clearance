@@ -1,0 +1,7 @@
+{
+  "kind": "eda-cli",
+  "clientVersion": "4.1.128.eafc08c8",
+  "project": "clearance-demo-d6e8bd9b80",
+  "pcbId": "46bb5ef810b36c38",
+  "missingCase": "Derived from EDA readback by removing yMil"
+}

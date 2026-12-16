@@ -1,0 +1,263 @@
+{
+  "pcbComponentCount": 51,
+  "alignment": {
+    "rotationCadToPcb": [
+      [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "translationMm": [
+      120.0,
+      -40.0,
+      7.0
+    ],
+    "toleranceMm": 0.02,
+    "datumCount": 4,
+    "datumResidualsMm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "maxResidualMm": 0.0
+  },
+  "cases": {
+    "baseline": {
+      "pcb": {
+        "file": "before.json",
+        "sha256": "72ea3b12048bf1e9f51c059133ac485b4eb346b87a0896ca71474543b2aa78d9"
+      },
+      "shell": {
+        "file": "housing-v1.step",
+        "sha256": "f9c1a364160058aa97e1862aeb3da8cebd421f4d02658043f3ad1023078fb70b"
+      },
+      "modifiedDesignators": [],
+      "solidCount": 15,
+      "newlyBlockedChecks": [],
+      "checks": {
+        "top-service": {
+          "designator": "J1",
+          "direction": "+Z",
+          "withdrawalMm": 14.0,
+          "status": "clear",
+          "positionMm": {
+            "x": 22.86,
+            "y": 49.53
+          },
+          "pathCollisions": [],
+          "entryCollisions": [],
+          "seatedCollisions": [],
+          "pathCandidateSolids": [],
+          "blockedOnlyInTransit": false
+        },
+        "east-side": {
+          "designator": "J2",
+          "direction": "+X",
+          "withdrawalMm": 20.0,
+          "status": "clear",
+          "positionMm": {
+            "x": 71.12,
+            "y": 25.4
+          },
+          "pathCollisions": [],
+          "entryCollisions": [],
+          "seatedCollisions": [],
+          "pathCandidateSolids": [],
+          "blockedOnlyInTransit": false
+        },
+        "south-side": {
+          "designator": "J3",
+          "direction": "-Y",
+          "withdrawalMm": 18.0,
+          "status": "clear",
+          "positionMm": {
+            "x": 54.61,
+            "y": 10.16
+          },
+          "pathCollisions": [],
+          "entryCollisions": [],
+          "seatedCollisions": [],
+          "pathCandidateSolids": [
+            "solid-15"
+          ],
+          "blockedOnlyInTransit": false
+        }
+      }
+    },
+    "pcb-only": {
+      "pcb": {
+        "file": "blocked.json",
+        "sha256": "244a49b5904320524b838a0e7b289cc83e160398685b18cd435fd0dfcb473e82"
+      },
+      "shell": {
+        "file": "housing-v1.step",
+        "sha256": "f9c1a364160058aa97e1862aeb3da8cebd421f4d02658043f3ad1023078fb70b"
+      },
+      "modifiedDesignators": [
+        "J2"
+      ],
+      "solidCount": 15,
+      "newlyBlockedChecks": [
+        "east-side"
+      ],
+      "checks": {
+        "top-service": {
+          "designator": "J1",
+          "direction": "+Z",
+          "withdrawalMm": 14.0,
+          "status": "clear",
+          "positionMm": {
+            "x": 22.86,
+            "y": 49.53
+          },
+          "pathCollisions": [],
+          "entryCollisions": [],
+          "seatedCollisions": [],
+          "pathCandidateSolids": [],
+          "blockedOnlyInTransit": false
+        },
+        "east-side": {
+          "designator": "J2",
+          "direction": "+X",
+          "withdrawalMm": 20.0,
+          "status": "blocked",
+          "positionMm": {
+            "x": 71.12,
+            "y": 31.75
+          },
+          "pathCollisions": [
+            {
+              "solid": "solid-13",
+              "overlapVolumeMm3": 30.0,
+              "minMm": [
+                79.0,
+                30.0,
+                2.0
+              ],
+              "maxMm": [
+                81.0,
+                33.75,
+                6.0
+              ]
+            }
+          ],
+          "entryCollisions": [],
+          "seatedCollisions": [],
+          "pathCandidateSolids": [
+            "solid-13"
+          ],
+          "blockedOnlyInTransit": true
+        },
+        "south-side": {
+          "designator": "J3",
+          "direction": "-Y",
+          "withdrawalMm": 18.0,
+          "status": "clear",
+          "positionMm": {
+            "x": 54.61,
+            "y": 10.16
+          },
+          "pathCollisions": [],
+          "entryCollisions": [],
+          "seatedCollisions": [],
+          "pathCandidateSolids": [
+            "solid-15"
+          ],
+          "blockedOnlyInTransit": false
+        }
+      }
+    },
+    "shell-only": {
+      "pcb": {
+        "file": "before.json",
+        "sha256": "72ea3b12048bf1e9f51c059133ac485b4eb346b87a0896ca71474543b2aa78d9"
+      },
+      "shell": {
+        "file": "housing-v2.step",
+        "sha256": "c9281d8f362f1e91267cd4da56809bbeabeb86961f8c89b3b399b18d3eb5f565"
+      },
+      "modifiedDesignators": [],
+      "solidCount": 16,
+      "newlyBlockedChecks": [
+        "south-side"
+      ],
+      "checks": {
+        "top-service": {
+          "designator": "J1",
+          "direction": "+Z",
+          "withdrawalMm": 14.0,
+          "status": "clear",
+          "positionMm": {
+            "x": 22.86,
+            "y": 49.53
+          },
+          "pathCollisions": [],
+          "entryCollisions": [],
+          "seatedCollisions": [],
+          "pathCandidateSolids": [],
+          "blockedOnlyInTransit": false
+        },
+        "east-side": {
+          "designator": "J2",
+          "direction": "+X",
+          "withdrawalMm": 20.0,
+          "status": "clear",
+          "positionMm": {
+            "x": 71.12,
+            "y": 25.4
+          },
+          "pathCollisions": [],
+          "entryCollisions": [],
+          "seatedCollisions": [],
+          "pathCandidateSolids": [],
+          "blockedOnlyInTransit": false
+        },
+        "south-side": {
+          "designator": "J3",
+          "direction": "-Y",
+          "withdrawalMm": 18.0,
+          "status": "blocked",
+          "positionMm": {
+            "x": 54.61,
+            "y": 10.16
+          },
+          "pathCollisions": [
+            {
+              "solid": "solid-16",
+              "overlapVolumeMm3": 21.66,
+              "minMm": [
+                54.0,
+                -2.0,
+                3.0
+              ],
+              "maxMm": [
+                57.61,
+                1.0,
+                5.0
+              ]
+            }
+          ],
+          "entryCollisions": [],
+          "seatedCollisions": [],
+          "pathCandidateSolids": [
+            "solid-15",
+            "solid-16"
+          ],
+          "blockedOnlyInTransit": true
+        }
+      }
+    }
+  }
+}

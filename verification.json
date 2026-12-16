@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "before": {
+    "pcbId": "11607ae04e4b5b1a",
+    "primitiveId": "324d6f465b15d78c",
+    "designator": "J1",
+    "supplierId": "C158012",
+    "xMil": 500,
+    "yMil": 800,
+    "rotationDeg": 0,
+    "layer": 1
+  },
+  "after": {
+    "pcbId": "11607ae04e4b5b1a",
+    "primitiveId": "324d6f465b15d78c",
+    "designator": "J1",
+    "supplierId": "C158012",
+    "xMil": 900,
+    "yMil": 650,
+    "rotationDeg": 0,
+    "layer": 1
+  },
+  "deltaMil": [
+    400,
+    -150
+  ]
+}

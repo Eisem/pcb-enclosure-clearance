@@ -1,0 +1,161 @@
+{
+  "componentCount": 51,
+  "obstacleCount": 14,
+  "modifiedDesignators": [
+    "J2"
+  ],
+  "repairModifiedDesignators": [
+    "J2"
+  ],
+  "newlyBlockedChecks": [
+    "east-side"
+  ],
+  "resolvedChecks": [
+    "east-side"
+  ],
+  "cases": {
+    "before": {
+      "top-service": {
+        "designator": "J1",
+        "direction": "+Z",
+        "positionMm": {
+          "x": 22.86,
+          "y": 49.53
+        },
+        "status": "clear",
+        "entryCollisions": [],
+        "seatedCollisions": [],
+        "pathCollisions": [],
+        "blockedOnlyInTransit": false
+      },
+      "east-side": {
+        "designator": "J2",
+        "direction": "+X",
+        "positionMm": {
+          "x": 71.12,
+          "y": 25.4
+        },
+        "status": "clear",
+        "entryCollisions": [],
+        "seatedCollisions": [],
+        "pathCollisions": [],
+        "blockedOnlyInTransit": false
+      },
+      "south-side": {
+        "designator": "J3",
+        "direction": "-Y",
+        "positionMm": {
+          "x": 54.61,
+          "y": 10.16
+        },
+        "status": "clear",
+        "entryCollisions": [],
+        "seatedCollisions": [],
+        "pathCollisions": [],
+        "blockedOnlyInTransit": false
+      }
+    },
+    "blocked": {
+      "top-service": {
+        "designator": "J1",
+        "direction": "+Z",
+        "positionMm": {
+          "x": 22.86,
+          "y": 49.53
+        },
+        "status": "clear",
+        "entryCollisions": [],
+        "seatedCollisions": [],
+        "pathCollisions": [],
+        "blockedOnlyInTransit": false
+      },
+      "east-side": {
+        "designator": "J2",
+        "direction": "+X",
+        "positionMm": {
+          "x": 71.12,
+          "y": 31.75
+        },
+        "status": "blocked",
+        "entryCollisions": [],
+        "seatedCollisions": [],
+        "pathCollisions": [
+          {
+            "obstacle": "side-rib",
+            "minMm": [
+              79.0,
+              30.0,
+              2.0
+            ],
+            "maxMm": [
+              81.0,
+              33.75,
+              6.0
+            ]
+          }
+        ],
+        "blockedOnlyInTransit": true
+      },
+      "south-side": {
+        "designator": "J3",
+        "direction": "-Y",
+        "positionMm": {
+          "x": 54.61,
+          "y": 10.16
+        },
+        "status": "clear",
+        "entryCollisions": [],
+        "seatedCollisions": [],
+        "pathCollisions": [],
+        "blockedOnlyInTransit": false
+      }
+    },
+    "repaired": {
+      "top-service": {
+        "designator": "J1",
+        "direction": "+Z",
+        "positionMm": {
+          "x": 22.86,
+          "y": 49.53
+        },
+        "status": "clear",
+        "entryCollisions": [],
+        "seatedCollisions": [],
+        "pathCollisions": [],
+        "blockedOnlyInTransit": false
+      },
+      "east-side": {
+        "designator": "J2",
+        "direction": "+X",
+        "positionMm": {
+          "x": 71.12,
+          "y": 25.4
+        },
+        "status": "clear",
+        "entryCollisions": [],
+        "seatedCollisions": [],
+        "pathCollisions": [],
+        "blockedOnlyInTransit": false
+      },
+      "south-side": {
+        "designator": "J3",
+        "direction": "-Y",
+        "positionMm": {
+          "x": 54.61,
+          "y": 10.16
+        },
+        "status": "clear",
+        "entryCollisions": [],
+        "seatedCollisions": [],
+        "pathCollisions": [],
+        "blockedOnlyInTransit": false
+      }
+    }
+  },
+  "source": {
+    "kind": "eda-cli",
+    "clientVersion": "4.1.128.eafc08c8",
+    "project": "clearance-side-7234c6c3b0",
+    "pcbId": "425e882bbdca682d"
+  }
+}

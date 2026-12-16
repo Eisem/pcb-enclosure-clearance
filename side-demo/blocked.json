@@ -1,0 +1,520 @@
+{
+  "ok": true,
+  "value": {
+    "pcbId": "425e882bbdca682d",
+    "components": [
+      {
+        "pcbId": "425e882bbdca682d",
+        "primitiveId": "cfd1d1fa75315b0b",
+        "designator": "J1",
+        "supplierId": "C158012",
+        "xMil": 900,
+        "yMil": 1950,
+        "rotationDeg": 0,
+        "layer": 1
+      },
+      {
+        "pcbId": "425e882bbdca682d",
+        "primitiveId": "7c209efd9f28441e",
+        "designator": "J2",
+        "supplierId": "C157931",
+        "xMil": 2800,
+        "yMil": 1250,
+        "rotationDeg": 0,
+        "layer": 1
+      },
+      {
+        "pcbId": "425e882bbdca682d",
+        "primitiveId": "477e01554f53db79",
+        "designator": "J3",
+        "supplierId": "C157931",
+        "xMil": 2150,
+        "yMil": 400,
+        "rotationDeg": 90,
+        "layer": 1
+      },
+      {
+        "pcbId": "425e882bbdca682d",
+        "primitiveId": "5291a10f8e0e5f0c",
+        "designator": "R1",
+        "supplierId": "C25804",
+        "xMil": 800,
+        "yMil": 800,
+        "rotationDeg": 0,
+        "layer": 1
+      },
+      {
+        "pcbId": "425e882bbdca682d",
+        "primitiveId": "ce3b6f987ff44259",
+        "designator": "R2",
+        "supplierId": "C25804",
+        "xMil": 1020,
+        "yMil": 800,
+        "rotationDeg": 0,
+        "layer": 1
+      },
+      {
+        "pcbId": "425e882bbdca682d",
+        "primitiveId": "b7d2bd06505ed979",
+        "designator": "R3",
+        "supplierId": "C25804",
+        "xMil": 1240,
+        "yMil": 800,
+        "rotationDeg": 0,
+        "layer": 1
+      },
+      {
+        "pcbId": "425e882bbdca682d",
+        "primitiveId": "52cf7b95ed27aba5",
+        "designator": "R4",
+        "supplierId": "C25804",
+        "xMil": 1460,
+        "yMil": 800,
+        "rotationDeg": 0,
+        "layer": 1
+      },
+      {
+        "pcbId": "425e882bbdca682d",
+        "primitiveId": "a994216c3f883393",
+        "designator": "R5",
+        "supplierId": "C25804",
+        "xMil": 1680,
+        "yMil": 800,
+        "rotationDeg": 0,
+        "layer": 1
+      },
+      {
+        "pcbId": "425e882bbdca682d",
+        "primitiveId": "a5b1829422e77021",
+        "designator": "R6",
+        "supplierId": "C25804",
+        "xMil": 1900,
+        "yMil": 800,
+        "rotationDeg": 0,
+        "layer": 1
+      },
+      {
+        "pcbId": "425e882bbdca682d",
+        "primitiveId": "d0a71823f182b551",
+        "designator": "R7",
+        "supplierId": "C25804",
+        "xMil": 2120,
+        "yMil": 800,
+        "rotationDeg": 0,
+        "layer": 1
+      },
+      {
+        "pcbId": "425e882bbdca682d",
+        "primitiveId": "384986f49b9e91da",
+        "designator": "R8",
+        "supplierId": "C25804",
+        "xMil": 2340,
+        "yMil": 800,
+        "rotationDeg": 0,
+        "layer": 1
+      },
+      {
+        "pcbId": "425e882bbdca682d",
+        "primitiveId": "6031c910baccef71",
+        "designator": "R9",
+        "supplierId": "C25804",
+        "xMil": 800,
+        "yMil": 1050,
+        "rotationDeg": 0,
+        "layer": 1
+      },
+      {
+        "pcbId": "425e882bbdca682d",
+        "primitiveId": "8db0a1ff3b2a4141",
+        "designator": "R10",
+        "supplierId": "C25804",
+        "xMil": 1020,
+        "yMil": 1050,
+        "rotationDeg": 0,
+        "layer": 1
+      },
+      {
+        "pcbId": "425e882bbdca682d",
+        "primitiveId": "2a0c7d1232a0acb5",
+        "designator": "R11",
+        "supplierId": "C25804",
+        "xMil": 1240,
+        "yMil": 1050,
+        "rotationDeg": 0,
+        "layer": 1
+      },
+      {
+        "pcbId": "425e882bbdca682d",
+        "primitiveId": "096cfa37a2a00312",
+        "designator": "R12",
+        "supplierId": "C25804",
+        "xMil": 1460,
+        "yMil": 1050,
+        "rotationDeg": 0,
+        "layer": 1
+      },
+      {
+        "pcbId": "425e882bbdca682d",
+        "primitiveId": "18e498028f4b2e8e",
+        "designator": "R13",
+        "supplierId": "C25804",
+        "xMil": 1680,
+        "yMil": 1050,
+        "rotationDeg": 0,
+        "layer": 1
+      },
+      {
+        "pcbId": "425e882bbdca682d",
+        "primitiveId": "df903b4f07f1cced",
+        "designator": "R14",
+        "supplierId": "C25804",
+        "xMil": 1900,
+        "yMil": 1050,
+        "rotationDeg": 0,
+        "layer": 1
+      },
+      {
+        "pcbId": "425e882bbdca682d",
+        "primitiveId": "1d94657d72bbccae",
+        "designator": "R15",
+        "supplierId": "C25804",
+        "xMil": 2120,
+        "yMil": 1050,
+        "rotationDeg": 0,
+        "layer": 1
+      },
+      {
+        "pcbId": "425e882bbdca682d",
+        "primitiveId": "31e1f67f540c72e3",
+        "designator": "R16",
+        "supplierId": "C25804",
+        "xMil": 2340,
+        "yMil": 1050,
+        "rotationDeg": 0,
+        "layer": 1
+      },
+      {
+        "pcbId": "425e882bbdca682d",
+        "primitiveId": "f006f80ccda98802",
+        "designator": "R17",
+        "supplierId": "C25804",
+        "xMil": 800,
+        "yMil": 1300,
+        "rotationDeg": 0,
+        "layer": 1
+      },
+      {
+        "pcbId": "425e882bbdca682d",
+        "primitiveId": "54e45cd4147dc0f1",
+        "designator": "R18",
+        "supplierId": "C25804",
+        "xMil": 1020,
+        "yMil": 1300,
+        "rotationDeg": 0,
+        "layer": 1
+      },
+      {
+        "pcbId": "425e882bbdca682d",
+        "primitiveId": "91c4c031688e4971",
+        "designator": "R19",
+        "supplierId": "C25804",
+        "xMil": 1240,
+        "yMil": 1300,
+        "rotationDeg": 0,
+        "layer": 1
+      },
+      {
+        "pcbId": "425e882bbdca682d",
+        "primitiveId": "41cb345088857db8",
+        "designator": "R20",
+        "supplierId": "C25804",
+        "xMil": 1460,
+        "yMil": 1300,
+        "rotationDeg": 0,
+        "layer": 1
+      },
+      {
+        "pcbId": "425e882bbdca682d",
+        "primitiveId": "72fd417315684075",
+        "designator": "R21",
+        "supplierId": "C25804",
+        "xMil": 1680,
+        "yMil": 1300,
+        "rotationDeg": 0,
+        "layer": 1
+      },
+      {
+        "pcbId": "425e882bbdca682d",
+        "primitiveId": "f21c6764c55f81e8",
+        "designator": "R22",
+        "supplierId": "C25804",
+        "xMil": 1900,
+        "yMil": 1300,
+        "rotationDeg": 0,
+        "layer": 1
+      },
+      {
+        "pcbId": "425e882bbdca682d",
+        "primitiveId": "39045e27382c9a78",
+        "designator": "R23",
+        "supplierId": "C25804",
+        "xMil": 2120,
+        "yMil": 1300,
+        "rotationDeg": 0,
+        "layer": 1
+      },
+      {
+        "pcbId": "425e882bbdca682d",
+        "primitiveId": "fec37a31c0f4a243",
+        "designator": "R24",
+        "supplierId": "C25804",
+        "xMil": 2340,
+        "yMil": 1300,
+        "rotationDeg": 0,
+        "layer": 1
+      },
+      {
+        "pcbId": "425e882bbdca682d",
+        "primitiveId": "e3532b59511d54e4",
+        "designator": "C1",
+        "supplierId": "C14663",
+        "xMil": 800,
+        "yMil": 1550,
+        "rotationDeg": 0,
+        "layer": 2
+      },
+      {
+        "pcbId": "425e882bbdca682d",
+        "primitiveId": "b49b51cb520577f6",
+        "designator": "C2",
+        "supplierId": "C14663",
+        "xMil": 1020,
+        "yMil": 1550,
+        "rotationDeg": 0,
+        "layer": 2
+      },
+      {
+        "pcbId": "425e882bbdca682d",
+        "primitiveId": "0a218fb829407a61",
+        "designator": "C3",
+        "supplierId": "C14663",
+        "xMil": 1240,
+        "yMil": 1550,
+        "rotationDeg": 0,
+        "layer": 2
+      },
+      {
+        "pcbId": "425e882bbdca682d",
+        "primitiveId": "a8ea35e2f8d948fe",
+        "designator": "C4",
+        "supplierId": "C14663",
+        "xMil": 1460,
+        "yMil": 1550,
+        "rotationDeg": 0,
+        "layer": 2
+      },
+      {
+        "pcbId": "425e882bbdca682d",
+        "primitiveId": "41165d7aeb58d1ef",
+        "designator": "C5",
+        "supplierId": "C14663",
+        "xMil": 1680,
+        "yMil": 1550,
+        "rotationDeg": 0,
+        "layer": 2
+      },
+      {
+        "pcbId": "425e882bbdca682d",
+        "primitiveId": "b17714fc6b32b9a7",
+        "designator": "C6",
+        "supplierId": "C14663",
+        "xMil": 1900,
+        "yMil": 1550,
+        "rotationDeg": 0,
+        "layer": 2
+      },
+      {
+        "pcbId": "425e882bbdca682d",
+        "primitiveId": "77e332057eb25b14",
+        "designator": "C7",
+        "supplierId": "C14663",
+        "xMil": 2120,
+        "yMil": 1550,
+        "rotationDeg": 0,
+        "layer": 2
+      },
+      {
+        "pcbId": "425e882bbdca682d",
+        "primitiveId": "a6d6536d8c04bc42",
+        "designator": "C8",
+        "supplierId": "C14663",
+        "xMil": 2340,
+        "yMil": 1550,
+        "rotationDeg": 0,
+        "layer": 2
+      },
+      {
+        "pcbId": "425e882bbdca682d",
+        "primitiveId": "22699e6bf3a85be0",
+        "designator": "C9",
+        "supplierId": "C14663",
+        "xMil": 800,
+        "yMil": 1800,
+        "rotationDeg": 0,
+        "layer": 2
+      },
+      {
+        "pcbId": "425e882bbdca682d",
+        "primitiveId": "6ecdb5e1ccdd9c30",
+        "designator": "C10",
+        "supplierId": "C14663",
+        "xMil": 1020,
+        "yMil": 1800,
+        "rotationDeg": 0,
+        "layer": 2
+      },
+      {
+        "pcbId": "425e882bbdca682d",
+        "primitiveId": "6ba05191b8545de4",
+        "designator": "C11",
+        "supplierId": "C14663",
+        "xMil": 1240,
+        "yMil": 1800,
+        "rotationDeg": 0,
+        "layer": 2
+      },
+      {
+        "pcbId": "425e882bbdca682d",
+        "primitiveId": "96dfc4a816ec9118",
+        "designator": "C12",
+        "supplierId": "C14663",
+        "xMil": 1460,
+        "yMil": 1800,
+        "rotationDeg": 0,
+        "layer": 2
+      },
+      {
+        "pcbId": "425e882bbdca682d",
+        "primitiveId": "5394e22b45ab82ab",
+        "designator": "C13",
+        "supplierId": "C14663",
+        "xMil": 1680,
+        "yMil": 1800,
+        "rotationDeg": 0,
+        "layer": 2
+      },
+      {
+        "pcbId": "425e882bbdca682d",
+        "primitiveId": "0f7edf166aae0a70",
+        "designator": "C14",
+        "supplierId": "C14663",
+        "xMil": 1900,
+        "yMil": 1800,
+        "rotationDeg": 0,
+        "layer": 2
+      },
+      {
+        "pcbId": "425e882bbdca682d",
+        "primitiveId": "9c7a5b2f269cd900",
+        "designator": "C15",
+        "supplierId": "C14663",
+        "xMil": 2120,
+        "yMil": 1800,
+        "rotationDeg": 0,
+        "layer": 2
+      },
+      {
+        "pcbId": "425e882bbdca682d",
+        "primitiveId": "78a8c5976b809571",
+        "designator": "C16",
+        "supplierId": "C14663",
+        "xMil": 2340,
+        "yMil": 1800,
+        "rotationDeg": 0,
+        "layer": 2
+      },
+      {
+        "pcbId": "425e882bbdca682d",
+        "primitiveId": "a16f26c9a7de9124",
+        "designator": "C17",
+        "supplierId": "C14663",
+        "xMil": 800,
+        "yMil": 2050,
+        "rotationDeg": 0,
+        "layer": 2
+      },
+      {
+        "pcbId": "425e882bbdca682d",
+        "primitiveId": "5b0a6634a4ee6a0d",
+        "designator": "C18",
+        "supplierId": "C14663",
+        "xMil": 1020,
+        "yMil": 2050,
+        "rotationDeg": 0,
+        "layer": 2
+      },
+      {
+        "pcbId": "425e882bbdca682d",
+        "primitiveId": "029d50dcbb3f71b4",
+        "designator": "C19",
+        "supplierId": "C14663",
+        "xMil": 1240,
+        "yMil": 2050,
+        "rotationDeg": 0,
+        "layer": 2
+      },
+      {
+        "pcbId": "425e882bbdca682d",
+        "primitiveId": "c1ee13129d8a21dd",
+        "designator": "C20",
+        "supplierId": "C14663",
+        "xMil": 1460,
+        "yMil": 2050,
+        "rotationDeg": 0,
+        "layer": 2
+      },
+      {
+        "pcbId": "425e882bbdca682d",
+        "primitiveId": "cc139ac39e5dcc36",
+        "designator": "C21",
+        "supplierId": "C14663",
+        "xMil": 1680,
+        "yMil": 2050,
+        "rotationDeg": 0,
+        "layer": 2
+      },
+      {
+        "pcbId": "425e882bbdca682d",
+        "primitiveId": "40d8ca5803235d70",
+        "designator": "C22",
+        "supplierId": "C14663",
+        "xMil": 1900,
+        "yMil": 2050,
+        "rotationDeg": 0,
+        "layer": 2
+      },
+      {
+        "pcbId": "425e882bbdca682d",
+        "primitiveId": "9b6b7edd26451b1f",
+        "designator": "C23",
+        "supplierId": "C14663",
+        "xMil": 2120,
+        "yMil": 2050,
+        "rotationDeg": 0,
+        "layer": 2
+      },
+      {
+        "pcbId": "425e882bbdca682d",
+        "primitiveId": "1933cc4fb2386478",
+        "designator": "C24",
+        "supplierId": "C14663",
+        "xMil": 2340,
+        "yMil": 2050,
+        "rotationDeg": 0,
+        "layer": 2
+      }
+    ]
+  },
+  "logs": [],
+  "durationMs": 5
+}

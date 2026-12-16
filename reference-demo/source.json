@@ -1,0 +1,11 @@
+{
+  "kind": "saved-public-epcb2",
+  "project": "EasyEDA viewer X86-PC-eprj3",
+  "sourceUrl": "https://github.com/easyeda/easyeda-viewer/tree/main/samples/X86-PC-eprj3",
+  "licenseUrl": "https://github.com/easyeda/easyeda-viewer/blob/main/LICENSE",
+  "archiveBlobSha": "120714620cbaa6a25155a3eb98434df743b1bc78",
+  "pcbFile": "pcb/PCB.epcb2",
+  "pcbBytes": 38934586,
+  "schematicPageCount": 36,
+  "fixture": "Synthetic orthogonal enclosure; orientation and plug envelope are scenario inputs"
+}

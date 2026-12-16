@@ -1,0 +1,36 @@
+{
+  "name": "官方 X86-PC · 独立复杂工程回归",
+  "obstacles": [
+    {"id": "west-lower", "minMm": [-8, -230, -1], "maxMm": [-6, -116, 16]},
+    {"id": "west-middle", "minMm": [-8, -104, -1], "maxMm": [-6, -93, 16]},
+    {"id": "west-upper", "minMm": [-8, -82, -1], "maxMm": [-6, 5, 16]},
+    {"id": "north", "minMm": [-6, 4, -1], "maxMm": [187, 6, 16]},
+    {"id": "east", "minMm": [185, -230, -1], "maxMm": [187, 4, 16]},
+    {"id": "south-left", "minMm": [-6, -227, -1], "maxMm": [35, -225, 16]},
+    {"id": "south-right", "minMm": [47, -227, -1], "maxMm": [185, -225, 16]},
+    {"id": "base", "minMm": [-6, -225, -3], "maxMm": [185, 4, 0]},
+    {"id": "post-nw", "minMm": [10, -20, 0], "maxMm": [16, -14, 10]},
+    {"id": "post-ne", "minMm": [159, -18, 0], "maxMm": [165, -12, 10]},
+    {"id": "post-sw", "minMm": [9, -212, 0], "maxMm": [15, -206, 10]},
+    {"id": "post-se", "minMm": [158, -209, 0], "maxMm": [164, -203, 10]},
+    {"id": "service-bridge", "minMm": [67, -144, 13], "maxMm": [77, -137, 16]},
+    {"id": "bridge-post-left", "minMm": [67, -145, 0], "maxMm": [69, -136, 13]},
+    {"id": "bridge-post-right", "minMm": [75, -145, 0], "maxMm": [77, -136, 13]},
+    {"id": "inner-rib-a", "minMm": [114, -105, 0], "maxMm": [116, -69, 11]},
+    {"id": "inner-rib-b", "minMm": [91, -181, 0], "maxMm": [160, -179, 7]},
+    {"id": "offset-ledge", "minMm": [111, -56, 5], "maxMm": [131, -34, 9]}
+  ],
+  "addedObstruction": {"id": "revised-usb-impact-rib", "minMm": [-4, -112, 2], "maxMm": [-2, -108, 8]},
+  "checks": [
+    {"id": "usb-lower", "designator": "USB1", "rotationDeg": 270, "withdrawalDirection": "-X", "withdrawalMm": 18,
+     "plugAtSeatMm": {"minMm": [-3, -2, 2], "maxMm": [3, 2, 7]}},
+    {"id": "usb-upper", "designator": "USB2", "rotationDeg": 270, "withdrawalDirection": "-X", "withdrawalMm": 18,
+     "plugAtSeatMm": {"minMm": [-3, -2, 2], "maxMm": [3, 2, 7]}},
+    {"id": "top-cn1", "designator": "CN1", "rotationDeg": 90, "withdrawalDirection": "+Z", "withdrawalMm": 14,
+     "plugAtSeatMm": {"minMm": [-3, -2, 2], "maxMm": [3, 2, 7]}},
+    {"id": "top-cn2", "designator": "CN2", "rotationDeg": 90, "withdrawalDirection": "+Z", "withdrawalMm": 14,
+     "plugAtSeatMm": {"minMm": [-3, -2, 2], "maxMm": [3, 2, 7]}},
+    {"id": "south-jcom", "designator": "JCOM1", "rotationDeg": 0, "withdrawalDirection": "-Y", "withdrawalMm": 18,
+     "plugAtSeatMm": {"minMm": [-3, -2, 2], "maxMm": [3, 2, 7]}}
+  ]
+}

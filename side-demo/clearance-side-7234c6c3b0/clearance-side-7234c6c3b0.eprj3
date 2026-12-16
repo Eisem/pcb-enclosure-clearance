@@ -1,0 +1,136 @@
+{
+  "name": "clearance-side-7234c6c3b0",
+  "owner_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "creator_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "created_at": "2026-12-16 20:19:15",
+  "updated_at": "2026-12-16 20:19:15",
+  "modifier_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "content": "Digital PCB coordinate readback fixture",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "309e818c53069373",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "d2fa7781de0e7d87": {
+        "uuid": "d2fa7781de0e7d87",
+        "title": "Board1",
+        "zIndex": 1
+      },
+      "4a4353488fa05069": {
+        "uuid": "4a4353488fa05069",
+        "title": "Board1_1",
+        "zIndex": 2
+      }
+    },
+    "schematics": {
+      "f48526bafc1ae709": {
+        "uuid": "f48526bafc1ae709",
+        "name": "Schematic1",
+        "board": "4a4353488fa05069",
+        "source": "",
+        "version": "1797423563982",
+        "updateTime": 1797423563982
+      },
+      "e5d37e8d08219d78": {
+        "uuid": "e5d37e8d08219d78",
+        "name": "Schematic1",
+        "board": "d2fa7781de0e7d87",
+        "source": "",
+        "version": "1797423561394",
+        "updateTime": 1797423561394
+      }
+    },
+    "sheets": {
+      "eb6de362e508a044": {
+        "uuid": "eb6de362e508a044",
+        "title": "P1",
+        "schematic_uuid": "e5d37e8d08219d78",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797423561394",
+        "updateTime": 1797423561394
+      },
+      "67cc99248608c7e7": {
+        "uuid": "67cc99248608c7e7",
+        "title": "P1",
+        "schematic_uuid": "f48526bafc1ae709",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797423560756",
+        "updateTime": 1797423560756
+      },
+      "4a0ebd78234723dd": {
+        "uuid": "4a0ebd78234723dd",
+        "title": "P2",
+        "schematic_uuid": "f48526bafc1ae709",
+        "zIndex": 2,
+        "source": "",
+        "version": "1797423562051",
+        "updateTime": 1797423562051
+      }
+    },
+    "pcbs": {
+      "7216dd43a1a67132": {
+        "uuid": "7216dd43a1a67132",
+        "title": "PCB1",
+        "board": "d2fa7781de0e7d87",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797423559521",
+        "updateTime": 1797423559521
+      },
+      "425e882bbdca682d": {
+        "uuid": "425e882bbdca682d",
+        "title": "PCB2",
+        "board": "4a4353488fa05069",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797423593801",
+        "updateTime": 1797423593801
+      }
+    },
+    "panels": {
+      "f76d5258b8907a27": {
+        "uuid": "f76d5258b8907a27",
+        "title": "Panel1",
+        "zIndex": null
+      }
+    },
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "0819f05c4eef4c71ace90d822a990e87"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "309e818c53069373",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  }
+}

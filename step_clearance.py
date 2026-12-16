@@ -14,7 +14,7 @@ from step_report import render_report
 DEMO = ROOT / 'step-demo'
 
 
-def evaluate_board(board, rules, solids):
+def evaluate_board(board, rules, solids, on_path_hit=None):
     index = connection_index(board)
     results = {}
     for rule in rules:
@@ -45,7 +45,7 @@ def evaluate_board(board, rules, solids):
             check.update(status='unknown', reason='placement-orientation-mismatch')
             continue
         geometry = travel_boxes(component, plug, travel, direction)
-        path_hits, candidates = collisions(geometry['sweep'], solids)
+        path_hits, candidates = collisions(geometry['sweep'], solids, on_path_hit)
         entry_hits, _ = collisions(geometry['entry'], solids)
         seated_hits, _ = collisions(geometry['seated'], solids)
         check.update(status='blocked' if path_hits else 'clear', positionMm=geometry['positionMm'],

@@ -72,8 +72,14 @@ def read_board(path):
         items = read_items(tokens)
         if kind in BOARD_GEOMETRY:
             if unquote(child(items, 'layer', [''])[0]) == 'Edge.Cuts':
-                outline.append({key: (float(point[0]), -float(point[1])) for key in ('start', 'mid', 'end')
-                                if (point := child(items, key)) is not None})
+                segment = {key: (float(point[0]), -float(point[1])) for key in ('start', 'mid', 'end')
+                           if (point := child(items, key)) is not None}
+                if kind == 'gr_rect':
+                    (x0, y0), (x1, y1) = segment['start'], segment['end']
+                    corners = [(x0, y0), (x1, y0), (x1, y1), (x0, y1), (x0, y0)]
+                    outline.extend(dict(start=a, end=b) for a, b in zip(corners, corners[1:]))
+                else:
+                    outline.append(segment)
             continue
 
         reference = next((prop[1] for prop in direct_children(items, 'property') if unquote(prop[0]) == 'Reference'), None)

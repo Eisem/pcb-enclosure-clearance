@@ -50,7 +50,7 @@ def move_connector(board, designator, displacement):
     return {**board, 'components': [moved if part is target else part for part in board['components']]}
 
 
-def replay_keyboard(directory, config):
+def keyboard_geometry(directory, config):
     pcb = directory / 'key-ripper.kicad_pcb'
     shell = directory / 'keyboard.step'
     feet = directory / 'case_feet.step'
@@ -69,6 +69,11 @@ def replay_keyboard(directory, config):
                   for index, part in enumerate(read_shell(feet, transform), 1)})
     if len(parts) != 5:
         raise ValueError('Expected a keyboard case and four case feet')
+    return board, registration, parts, pcb, [shell, feet]
+
+
+def replay_keyboard(directory, config):
+    board, registration, parts, pcb, (shell, feet) = keyboard_geometry(directory, config)
     moving = config['checks'][0]['designator']
     displacement = config['offsetUnderTestMm']
     variant = move_connector(board, moving, displacement)

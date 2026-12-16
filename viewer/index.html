@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>接口净空检查 · PCB Clearance</title>
+<link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><svg width="30" height="32" viewBox="0 0 30 32" fill="none" stroke="#44dfc1" stroke-width="2"><path d="M2 9 15 2 28 9 15 16Z M2 15 15 22 28 15 M2 21 15 28 28 21 M15 16V28"/></svg>
+<strong>接口净空检查</strong><span>PCB CLEARANCE</span><small>●　本机运行　 /　mm</small></header>
+<main>
+<aside><fieldset id="panel">
+<div class="tabs"><button id="sample" class="active">公开工程</button><button id="own">导入文件</button></div>
+<section id="preset">
+<label>工程与装配状态</label>
+<select id="scene">
+<optgroup label="LibreVNA · 网络分析仪">
+<option value="libre/original">LibreVNA　/　原版</option>
+<option value="libre/rib" selected>LibreVNA　/　增加挡筋</option></optgroup>
+<optgroup label="Key Ripper · 机械键盘">
+<option value="key-ripper/original">Key Ripper　/　原版</option>
+<option value="key-ripper/moved">Key Ripper　/　U2 右移 3 mm</option></optgroup>
+<optgroup label="Freya Terra · 传感器">
+<option value="freya-terra/closed">Freya Terra　/　封闭</option>
+<option value="freya-terra/opened">Freya Terra　/　移除顶盖组件</option>
+<option value="freya-terra/service">Freya Terra　/　滑出 15 mm</option></optgroup>
+</select></section>
+<section id="upload" hidden>
+<label>PCB · 嘉立创 CLI 快照 / KiCad / EAGLE XML<input id="pcb" type="file" accept=".json,.kicad_pcb,.brd"></label>
+<label>外壳 · 可多选同一坐标系的零件<input id="cad" type="file" multiple accept=".step,.stp"></label>
+<label>可选 · 插头规则或上次导出的 JSON<input id="rules" type="file" accept=".json"></label>
+<label>STEP → PCB 对齐<select id="mode">
+<option value="datums">三对基准点</option><option value="shared">已共用坐标系</option><option value="linked">KiCad 同名模型关联</option>
+</select></label>
+<div id="datums"><label>可选 · 读取基准点文件<input id="alignment" type="file" accept=".json"></label><p>每行一对对应点，按 X Y Z 输入毫米值。三点不能共线，允许误差 0.02 mm。</p>
+<div class="pair"><label>STEP 坐标<textarea id="source" rows="3" placeholder="0 0 0&#10;10 0 0&#10;0 10 0"></textarea></label>
+<label>PCB 坐标<textarea id="target" rows="3" placeholder="0 0 0&#10;10 0 0&#10;0 10 0"></textarea></label></div></div>
+<label id="linked" hidden>关联 STEP 的顶层位号<input id="linkref" placeholder="J1"></label>
+<p>PCB 顶面 Z = 0，KiCad 的 Y 坐标需取反。请先从全景核对位置。</p>
+<button id="load">导入并预览</button></section>
+<section id="settings" hidden>
+<h2>接口参数 <span>mm</span></h2>
+<select id="ref" aria-label="选择位号"></select>
+<p id="position"></p>
+<div class="pair"><label>拔出方向<select id="direction"><option>+X</option><option>-X</option><option>+Y</option><option>-Y</option><option>+Z</option><option>-Z</option></select></label>
+<label>行程<input id="travel" type="number" step="any" min="0"></label></div>
+<label>插到底时的插头包络</label>
+<div class="coords"><span></span><span>X</span><span>Y</span><span>Z</span>
+<span>最小</span><input><input><input>
+<span>最大</span><input><input><input></div>
+<p>相对位号原点，沿 PCB 全局轴填写。请按插头尺寸和安装方向核对。</p>
+<button id="check" class="primary">检查插拔路径</button>
+</section>
+</fieldset></aside>
+<article>
+<div class="title"><div><b id="name">载入工程</b><p id="meta"></p></div>
+<div class="tools"><button id="all">全景</button><button id="focus" disabled>接口</button><button id="detail" disabled>干涉区</button></div></div>
+<div id="stage">
+<canvas id="model"></canvas>
+<div class="legend">
+<label><input type="checkbox" checked data-layer="shell">外壳</label>
+<label><input type="checkbox" checked data-layer="board">PCB 位号与轮廓</label>
+<label><input type="checkbox" checked data-layer="path">插头与行程</label>
+<label><input type="checkbox" checked data-layer="hit">干涉</label></div>
+<canvas id="axes" width="100" height="100"></canvas>
+<div id="scale"></div><div class="help">拖动旋转　·　滚轮缩放　·　右键平移</div>
+</div>
+<footer aria-live="polite"><div id="status">正在载入</div><div id="message"></div><button id="save" hidden>导出 JSON</button></footer>
+</article></main>
+<script type="module" src="/app.js"></script></body></html>

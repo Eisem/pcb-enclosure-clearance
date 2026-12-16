@@ -6,6 +6,19 @@
 
 - [STEP 改版对比](step-demo/report.html) · [机器可读结果](step-demo/report.json) · [提交验收表](ACCEPTANCE.md)
 
+## 在本机查看三维干涉
+
+使用 Python 3.13 和支持 WebGL 2 的浏览器。在仓库根目录运行以下命令，依赖安装后可离线使用。
+
+```powershell
+python -m pip install -r requirements-step.txt
+python -B viewer.py
+```
+
+默认打开 [本机检查页面](http://127.0.0.1:8765/)。按 Ctrl+C 停止。首屏展示 LibreVNA 增加挡筋后的 J4。切换到原版查看差异，或选择 Key Ripper、Freya Terra 的其他状态。[自有工程导入与复跑说明](viewer/README.md)
+
+![Key Ripper 底面 U2 移动 3 mm 后，红色交集出现在开口侧壁](viewer/key-ripper.png)
+
 ## 公开 PCB 与 STEP 装配回归
 
 | 项目 | 回归结果 |

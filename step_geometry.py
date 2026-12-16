@@ -151,7 +151,7 @@ def common(first, second):
     return overlap.Shape()
 
 
-def collisions(box, solids):
+def collisions(box, solids, on_hit=None):
     probe = make_box(box)
     probe_bounds = bounds(probe)
     candidates = []
@@ -163,6 +163,8 @@ def collisions(box, solids):
         intersections = list(iter_solids(common(probe, solid.shape)))
         overlap = sum(volume(intersection) for intersection in intersections)
         if overlap > VOLUME_EPSILON_MM3:
+            if on_hit is not None:
+                on_hit(solid.id, intersections)
             hit_bounds = Bnd_Box()
             for intersection in intersections:
                 hit_bounds.Add(bounds(intersection))

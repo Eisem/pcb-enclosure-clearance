@@ -28,5 +28,8 @@ def read_eagle(path, mounting_drill_mm):
         components.append({'pcbId': path.stem, 'primitiveId': attrs['name'], 'designator': attrs['name'],
                            'xMil': Decimal(attrs['x']) / MM_PER_MIL, 'yMil': Decimal(attrs['y']) / MM_PER_MIL,
                            'rotationDeg': Decimal(rotation), 'layer': 2 if mirrored else 1})
-    return {'pcbId': path.stem, 'components': components, 'mountingHolesMm': mounts,
+    outline = [{'start': (float(w.get('x1')), float(w.get('y1'))),
+                'end': (float(w.get('x2')), float(w.get('y2')))}
+               for w in board.findall('./plain/wire') if w.get('layer') == '20']
+    return {'pcbId': path.stem, 'components': components, 'mountingHolesMm': mounts, 'outline': outline,
             'recordCounts': {'vias': len(vias), 'tracks': len(board.findall('./signals/signal/wire'))}}

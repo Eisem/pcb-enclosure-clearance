@@ -1,0 +1,62 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--line:#2c3b4c;--dim:#a1b3c9;--mint:#53e2c2}
+body{margin:0;background:#0c141f;color:#eef5fe;font:14px/1.55 "Segoe UI","Microsoft YaHei",sans-serif}
+header,.title,footer,.tools,.tabs,.pair,.legend{display:flex;align-items:center;gap:12px}
+header{padding:0 24px;border-bottom:1px solid var(--line);height:64px;background:#111c29}
+header strong{font-size:18px;letter-spacing:1px}
+header span,small,h2 span{font:12px monospace;letter-spacing:1px;color:var(--dim)}
+small{margin-left:auto;color:var(--mint)}
+main{display:grid;grid-template-columns:340px 1fr;height:calc(100dvh - 64px)}
+aside{background:#131e2b;border-right:1px solid var(--line);overflow:auto}
+fieldset{padding:20px;border:0;margin:0;min-width:0}
+.tabs{gap:4px;background:#0a131e;border-radius:9px;padding:4px}
+.tabs button{flex:1;background:none;border:0;color:var(--dim)}
+.tabs .active{background:#26394b;color:white}
+section{margin-top:16px}
+#settings{border-top:1px solid var(--line);padding-top:14px}
+h2{font-size:15px;margin:0 0 12px}
+h2 span{float:right}
+label,p,.help,.coords{font-size:12px;color:var(--dim)}
+label{display:block;margin:10px 0 6px}
+p{margin:8px 0 12px;line-height:1.7;overflow-wrap:anywhere}
+button,select,input,textarea{font:inherit;border-radius:6px;min-width:0;color:#eef5fe;border:1px solid #35475a;background:#0d1622;padding:9px;width:100%}
+input,textarea{font:13px/1.5 Consolas,monospace}
+textarea{resize:vertical}
+label :is(input,select,textarea){margin-top:5px}
+button,select,input[type=file]{cursor:pointer}
+button{background:#213246;padding:8px 12px;white-space:nowrap}
+button:hover:enabled{border-color:var(--mint);color:var(--mint)}
+button:disabled{opacity:.48;cursor:default}
+button.primary{background:var(--mint);color:#081f21;font-weight:700;padding:12px}
+button.primary:hover:enabled{color:#062724;background:#8ff4db}
+.pair>label{flex:1;min-width:0;margin:0}
+.coords{display:grid;grid-template-columns:32px repeat(3,1fr);gap:5px;text-align:center;align-items:center}
+.coords input{text-align:center;padding:7px 1px}
+article{display:grid;grid-template-rows:auto minmax(300px,1fr) auto;min-width:0}
+.title,footer{padding:18px 24px;justify-content:space-between;background:#101b28}
+.title{border-bottom:1px solid var(--line);font-size:16px}
+.title p{margin:3px 0 0;font-size:12px}
+.tools{gap:6px;font-size:13px}
+#stage{position:relative;background:radial-gradient(ellipse,#22374c44,transparent 80%),radial-gradient(#364456 0.75px,transparent 1px) 0 0 / 22px 22px}
+#model{position:absolute;width:100%;height:100%;touch-action:none;cursor:grab}
+#model:active{cursor:grabbing}
+.legend,#axes,.help,#scale{position:absolute}
+.legend{left:18px;top:14px;flex-wrap:wrap;background:#101b28e8;padding:8px 12px;border-radius:7px}
+.legend label{margin:0;display:flex;align-items:center;gap:5px;color:#deebf7;cursor:pointer}
+.legend input{margin:0;width:14px;accent-color:#99bad8}
+[data-layer=board]{accent-color:var(--mint)!important}
+[data-layer=path]{accent-color:#ffc35d!important}
+[data-layer=hit]{accent-color:#ff5964!important}
+#axes,.help,#scale{pointer-events:none;bottom:12px}
+#axes{right:12px}
+.help{left:50%;transform:translateX(-50%);white-space:nowrap;background:#101b28cf;padding:4px 8px;border-radius:5px}
+#scale{left:24px;bottom:30px;border-bottom:2px solid #96b3d1;font:12px/2 monospace;white-space:nowrap}
+footer{border-top:1px solid var(--line);min-height:92px;gap:20px;flex-wrap:wrap}
+#status{font-size:17px;font-weight:bold}
+.blocked,.error{color:#ff787f}
+.clear{color:var(--mint)}
+#message{flex:1;color:#c0d0e1;font-size:13px;white-space:pre-line;overflow-wrap:anywhere;max-height:125px;overflow:auto}
+#save{width:auto}
+[hidden]{display:none!important}
+@media(max-width:900px){main{grid-template-columns:295px 1fr}.title,footer{flex-wrap:wrap;padding:12px}.help,header span{display:none}.legend{left:5px;gap:6px}fieldset{padding:14px}}
+@media(max-width:690px){main{display:flex;height:auto;flex-direction:column}article{height:72dvh;order:-1}aside{overflow:visible}header{padding:0 10px}#message{min-width:160px}}

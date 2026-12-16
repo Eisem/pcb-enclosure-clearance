@@ -38,3 +38,5 @@
 ## 第三方配套工程回归
 
 `python -B public_step_clearance.py --out artifacts/librevna` 直接读取 LibreVNA 的公开 EAGLE 板和配套上下壳 STEP，核对上游文件标识并生成 [HTML](public-step-demo/report.html) 和 [JSON](public-step-demo/report.json)。原始 PCB 保持 590 个元件。基准六个接口通过。加入挡筋后，只有 J4 的 USB-C 插头包络与其相交，扫掠相交体积为 1.257 mm³。42 个孔轴对应点的最大残差为 0.100 mm。当容限收紧到 0.05 mm，自动回归确认工具会拒绝对齐。
+
+`python -B open_benchmarks.py --out artifacts/open-benchmarks` 验证另外两组原版 KiCad PCB 与 STEP。Key Ripper 用四个螺孔轴校准，基准 U2 通过，沿 X 移动 3 mm 后只和原壳相交。Freya Terra 读取原工程的模型变换并导入九个命名零件，验证拆下顶端后支架仍挡住 J1，以及 PCB 位于滑出 15 mm 的维修位置时 J1 恢复通过。[公开样例及回归报告](open-benchmarks/README.md)

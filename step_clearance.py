@@ -40,7 +40,7 @@ def evaluate_board(board, rules, solids):
         if missing:
             check.update(status='unknown', reason='missing-placement-fields', missingFields=missing)
             continue
-        if (component['layer'] != 1
+        if (component['layer'] != rule.get('layer', 1)
                 or (number(component['rotationDeg']) - number(rule['rotationDeg'])) % 360):
             check.update(status='unknown', reason='placement-orientation-mismatch')
             continue

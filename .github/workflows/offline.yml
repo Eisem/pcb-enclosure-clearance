@@ -16,6 +16,7 @@ jobs:
       - run: python -B multi_clearance.py reference --out artifacts/reference
       - run: python -B step_clearance.py --verify-demo --out artifacts/step
       - run: python -B public_step_clearance.py --out artifacts/librevna
+      - run: python -B open_benchmarks.py --out artifacts/open-benchmarks
       - uses: actions/upload-artifact@v4
         with:
           name: clearance-report

@@ -6,6 +6,16 @@
 
 - [STEP 改版对比](step-demo/report.html) · [机器可读结果](step-demo/report.json) · [提交验收表](ACCEPTANCE.md)
 
+## 公开 PCB 与 STEP 装配回归
+
+| 项目 | 回归结果 |
+| --- | --- |
+| LibreVNA 射频仪器 | EAGLE 原板与两片配套铝壳，六个接口在原版均通过。给顶壳加挡筋后只有 J4 USB-C 受阻。 [对比报告](public-step-demo/report.html) |
+| Key Ripper 键盘 | KiCad 原板、原壳和脚垫。底面 USB-C 原位通过，只移动 U2 后击中原外壳开口边缘。 [对比报告](open-benchmarks/key-ripper/report.html) |
+| Freya Terra Sensor | KiCad 原板与九件 STEP 装配，沿用 PCB 内保存的 3D 模型变换。内部 J1 在封闭时受阻，打开并把 PCB 置于维修位置后通过。 [对比报告](open-benchmarks/freya-terra/report.html) |
+
+[公开工程来源、离线命令和对齐依据](open-benchmarks/README.md)
+
 ## LibreVNA 第三方原板与配套外壳
 
 [前后对比报告](public-step-demo/report.html) · [机器可读结果](public-step-demo/report.json) · [输入和复现说明](public-step-demo/README.md)

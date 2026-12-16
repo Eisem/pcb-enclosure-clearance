@@ -112,9 +112,9 @@ def enclosure_source(paths):
             'sha256': hashlib.sha256(combined).hexdigest(), 'parts': parts}
 
 
-def verify_upstream(blob_ids):
+def verify_upstream(blob_ids, directory=UPSTREAM):
     for name, expected in blob_ids.items():
-        contents = (UPSTREAM / name).read_bytes()
+        contents = (directory / name).read_bytes()
         git_header = f'blob {len(contents)}\0'.encode('ascii')
         if hashlib.sha1(git_header + contents, usedforsecurity=False).hexdigest() != expected:
             raise ValueError(f'{name} differs from the pinned upstream blob')

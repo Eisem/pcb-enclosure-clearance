@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>接口插拔净空 · STEP 改版对比</title><style>
+:root{color-scheme:light;--ink:#1a2d29;--muted:#4f655e;--line:#ccd8d2;--paper:#fff;--page:#edf3ef;--red:#8a3028;--red-bg:#fae8e3;--green:#155d43;--green-bg:#e4f2e9}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--page);font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1040px;margin:0 auto;padding:34px 24px 46px}header{background:#143b34;color:#fff;border-radius:16px;padding:26px 34px;margin-bottom:22px}
+h1{font-size:clamp(28px,5vw,42px);letter-spacing:-.035em;margin:0}header p{margin:2px 0 0;color:#e1ebe5}
+section,article{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 25px}h2{font-size:18px;margin:0 0 12px}h3{font-size:20px;margin:4px 0 0;color:var(--red)}
+table{width:100%;min-width:465px;border-collapse:collapse;text-align:left}td,th{border-bottom:1px solid var(--line);padding:9px 10px}tbody tr:last-child>*{border-bottom:0}thead th{color:var(--muted);font-weight:600}
+small{display:block;color:var(--muted);font-weight:400;margin-top:2px}.badge{border-radius:5px;padding:2px 8px;font-size:13px;font-weight:650;white-space:nowrap}
+.clear{color:var(--green);background:var(--green-bg)}.blocked{color:var(--red);background:var(--red-bg)}.unknown{color:#694c09;background:#fbefcd}.scroll{overflow-x:auto}
+.comparisons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}.comparisons p{margin:4px 0 10px}.path{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:9px 0}
+.path span{border-radius:5px;background:var(--green-bg);color:var(--green);padding:4px 7px;text-align:center;font-size:13px}.path span.blocked{background:var(--red-bg);color:var(--red)}
+footer{border-top:1px solid var(--line);padding-top:9px;color:var(--muted);font-size:13px}.metadata{font-size:13px;color:var(--muted)}.metadata h2{color:var(--ink)}.metadata p{margin:4px 0}ul{margin:6px 0 0;padding-left:1.5em}code{overflow-wrap:anywhere}
+.note{margin:7px 0 0;padding-top:8px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+@media(max-width:650px){main{padding:16px}header,section,article{padding:16px}.comparisons{grid-template-columns:1fr}}
+@media print{body{background:white}main{padding:0}header{background:white;color:var(--ink);border:1px solid var(--line)}header p{color:var(--muted)}article,section{break-inside:avoid}}
+</style><style>.comparisons{grid-template-columns:1fr}</style></head>
+<body><main>
+<header><h1>接口插拔净空</h1><p>Freya Terra Sensor · KiCad PCB 与配套外壳 STEP 改版对比</p></header>
+<section aria-labelledby="matrix"><h2 id="matrix">接口检查结果</h2>
+<div class="scroll"><table><thead><tr><th scope="col">接口</th><th scope="col">原始封闭状态</th><th scope="col">移除顶端组件</th><th scope="col">PCB 滑出后的维修位置</th></tr></thead><tbody><tr><th scope="row">J1 · 内部 JST PH 4 针<small>沿 +X 拔出 38 mm</small></th><td><span class="badge blocked">受阻</span><small>(188.50, -107.50) mm</small></td><td><span class="badge blocked">受阻</span><small>(188.50, -107.50) mm</small></td><td><span class="badge clear">通过</span><small>(188.50, -107.50) mm</small></td></tr></tbody></table></div></section>
+<div class="comparisons"><article><h2>原始封闭状态</h2><h3>J1 内部 JST PH 4 针 受阻</h3><p>(188.50, -107.50) mm → (188.50, -107.50) mm</p><div class="path"><span class="blocked">插到底 <b>受阻</b></span><span class="blocked">行程 <b>受阻</b></span><span>拔出端 <b>通过</b></span></div><p>相交实体与体积 <code>EndCap_Top</code> (14.0946 mm³), <code>Mesh_Top</code> (0.108054 mm³), <code>Center</code> (5.40217 mm³), <code>CableProtector</code> (288.678 mm³)</p><p>干涉区域（PCB 坐标，mm） <code>EndCap_Top</code> X 198–201.5 · Y -110.8–-104.2 · Z 0.3–3.5</p><p>干涉区域（PCB 坐标，mm） <code>Mesh_Top</code> X 198–198.1 · Y -110.8–-104.2 · Z 2.43309–3.5</p><p>干涉区域（PCB 坐标，mm） <code>Center</code> X 193–198 · Y -110.8–-104.2 · Z 2.43312–3.5</p><p>干涉区域（PCB 坐标，mm） <code>CableProtector</code> X 197.02–224.02 · Y -110.8–-104.2 · Z 0.3–3.5</p><footer>PCB 同基准 · 元件改动 无<br>STEP 同基准 · 9 个实体</footer></article><article><h2>移除顶端组件</h2><p>拆下顶盖、滤网、密封圈和护线部分，PCB 仍处于原安装位置。</p><h3>J1 内部 JST PH 4 针 受阻</h3><p>(188.50, -107.50) mm → (188.50, -107.50) mm</p><div class="path"><span class="blocked">插到底 <b>受阻</b></span><span class="blocked">行程 <b>受阻</b></span><span>拔出端 <b>通过</b></span></div><p>相交实体与体积 <code>Center</code> (5.40217 mm³)</p><p>干涉区域（PCB 坐标，mm） X 193–198 · Y -110.8–-104.2 · Z 2.43312–3.5</p><footer>PCB 同基准 · 元件改动 无<br>STEP 同基准 · 5 个实体</footer></article><article><h2>PCB 滑出后的维修位置</h2><p>在拆开顶端后，把 PCB 置于相对外壳沿 X 滑出 15 mm 的维修位置。</p><p><strong>J1 恢复通过</strong>，完整直线行程无实体干涉。</p><footer>PCB 同基准 · 元件改动 无<br>STEP 同基准 · 5 个实体</footer></article></div>
+<section class="metadata" aria-labelledby="alignment"><h2 id="alignment">数字输入与对齐</h2>
+<p>基准 PCB 23 个元件</p>
+<p>CAD → PCB 平移 (62.5, -107.5, 0) mm。坐标以 PCB 毫米表示。检查以规定的插头包络和直线行程为准。</p>
+<p>PCB 含 177 段走线、38 条过孔记录。从 J1 的原始 KiCad 3D 模型关联读取偏移、旋转和封装坐标。用 PCB 轮廓复核支架的横向中心，偏差 1.2e-05 mm。维修位置只验证接头在该姿态的直线插拔。</p><p><a href="https://github.com/Freya-Vivariums/Freya-Terra-Sensor/tree/2cfd1336cca915309418387d4d580f529078c4ae">原项目文件</a> <code>2cfd1336cca9</code></p><ul><li>原始封闭状态 · PCB <code>Freya-sensor.kicad_pcb</code> <code>32d05fa9711a</code> · STEP <code>Enclosure.step</code> <code>d352f752751f</code></li><li>移除顶端组件 · PCB <code>Freya-sensor.kicad_pcb</code> <code>32d05fa9711a</code> · STEP <code>Enclosure.step</code> <code>d352f752751f</code></li><li>PCB 滑出后的维修位置 · PCB <code>Freya-sensor.kicad_pcb</code> <code>32d05fa9711a</code> · STEP <code>Enclosure.step</code> <code>d352f752751f</code></li></ul></section>
+</main></body></html>

@@ -1,0 +1,27 @@
+{
+  "project": "Key Ripper",
+  "upstreamUrl": "https://github.com/bschwind/key-ripper/tree/c7212f1dcad33ca91587b04982b3897250711855",
+  "upstreamCommit": "c7212f1dcad33ca91587b04982b3897250711855",
+  "files": {
+    "LICENSE-APACHE": "1b5ec8b78e237b5c3b3d812a7c0a6589d0f7161d",
+    "LICENSE-MIT": "2c8397d72e6a97895cc292ccf802d96756fe8b4e",
+    "LICENSE-ZLIB": "5236d7e37517710f637304af08c2337c51050d16",
+    "keyboard.step": "fb905b2fe1e011251b97518d3119d6c1e822280a",
+    "case_feet.step": "610d1ee13f00d8dc2d19223ef40fc7ef96febc8c",
+    "key-ripper.kicad_pcb": "df928f848a4e194aea51e4880341ad9d0ca14f9b"
+  },
+  "mountRadiusMm": 2.1,
+  "toleranceMm": 0.02,
+  "mounts": [
+    {"designator": "H5", "cadXYMm": [19.05, -18.25]},
+    {"designator": "H7", "cadXYMm": [266.65, -18.25]},
+    {"designator": "H6", "cadXYMm": [19.05, -96.45]},
+    {"designator": "H8", "cadXYMm": [266.65, -96.45]}
+  ],
+  "offsetUnderTestMm": [3, 0],
+  "checks": [
+    {"id": "usb", "designator": "U2", "label": "USB-C", "rotationDeg": 0, "layer": 2,
+     "withdrawalDirection": "+Y", "withdrawalMm": 16,
+     "plugAtSeatMm": {"minMm": [-4.125, -0.70, -4.44], "maxMm": [4.125, 5.90, -2.04]}}
+  ]
+}

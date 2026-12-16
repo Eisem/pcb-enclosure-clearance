@@ -1,0 +1,326 @@
+{
+  "project": "Freya Terra Sensor",
+  "pcbFormat": "KiCad",
+  "upstreamCommit": "2cfd1336cca915309418387d4d580f529078c4ae",
+  "upstreamUrl": "https://github.com/Freya-Vivariums/Freya-Terra-Sensor/tree/2cfd1336cca915309418387d4d580f529078c4ae",
+  "pcbComponentCount": 23,
+  "pcbRecordCounts": {
+    "vias": 38,
+    "tracks": 177
+  },
+  "alignment": {
+    "modelLink": {
+      "designator": "J1",
+      "file": "Enclosure.step",
+      "offset": [
+        -126.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "rotate": [
+        -90.0,
+        -180.0,
+        -90.0
+      ]
+    },
+    "rotationCadToPcb": [
+      [
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      [
+        -1.0,
+        0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -1.0,
+        -0.0
+      ]
+    ],
+    "translationMm": [
+      62.5,
+      -107.5,
+      0.0
+    ],
+    "standaloneEndCapVolumesMm3": {
+      "EndCap_Bottom": 1725.086469,
+      "EndCap_Top": 1676.068199
+    },
+    "holderCenterErrorMm": 1.2e-05
+  },
+  "alignmentSummary": "从 J1 的原始 KiCad 3D 模型关联读取偏移、旋转和封装坐标。用 PCB 轮廓复核支架的横向中心，偏差 1.2e-05 mm。维修位置只验证接头在该姿态的直线插拔。",
+  "showBaselineHits": true,
+  "cases": {
+    "baseline": {
+      "label": "原始封闭状态",
+      "pcb": {
+        "file": "Freya-sensor.kicad_pcb",
+        "sha256": "32d05fa9711a70d6f2883d9a92daefd5e6da0a2a88ec1e81267cab58dd58cccc"
+      },
+      "shell": {
+        "file": "Enclosure.step",
+        "sha256": "d352f752751febae24250ee843520657e9a72791d17b1c000fccda2f799a7313",
+        "parts": [
+          {
+            "file": "Enclosure.step",
+            "sha256": "b1e476b227d48ed30a85ecfefc7aad6bba0613a5fd72a7a874691be5ba605d3f"
+          }
+        ]
+      },
+      "modifiedDesignators": [],
+      "solidCount": 9,
+      "partNames": [
+        "EndCap_Top",
+        "Mesh_Top",
+        "RubberRing_Top",
+        "Center",
+        "QuartzTube",
+        "EndCap_Bottom",
+        "Mesh_Bottom",
+        "RubberRing_Bottom",
+        "CableProtector"
+      ],
+      "checks": {
+        "grove": {
+          "designator": "J1",
+          "direction": "+X",
+          "withdrawalMm": 38.0,
+          "label": "内部 JST PH 4 针",
+          "status": "blocked",
+          "positionMm": {
+            "x": 188.5,
+            "y": -107.5
+          },
+          "pathCollisions": [
+            {
+              "solid": "EndCap_Top",
+              "overlapVolumeMm3": 14.09461389,
+              "minMm": [
+                198.000029424,
+                -110.8,
+                0.3
+              ],
+              "maxMm": [
+                201.500030576,
+                -104.2,
+                3.5
+              ]
+            },
+            {
+              "solid": "Mesh_Top",
+              "overlapVolumeMm3": 0.108053675,
+              "minMm": [
+                198.000029424,
+                -110.8,
+                2.433092573
+              ],
+              "maxMm": [
+                198.100030576,
+                -104.2,
+                3.5
+              ]
+            },
+            {
+              "solid": "Center",
+              "overlapVolumeMm3": 5.402166921,
+              "minMm": [
+                193.000029424,
+                -110.8,
+                2.433122568
+              ],
+              "maxMm": [
+                198.000030576,
+                -104.2,
+                3.5
+              ]
+            },
+            {
+              "solid": "CableProtector",
+              "overlapVolumeMm3": 288.677879501,
+              "minMm": [
+                197.019969424,
+                -110.8000001,
+                0.2999999
+              ],
+              "maxMm": [
+                224.019970576,
+                -104.1999999,
+                3.5000001
+              ]
+            }
+          ],
+          "entryCollisions": [],
+          "seatedCollisions": [
+            {
+              "solid": "Center",
+              "overlapVolumeMm3": 2.701051048,
+              "minMm": [
+                193.000029424,
+                -110.8,
+                2.433123159
+              ],
+              "maxMm": [
+                195.5,
+                -104.2,
+                3.5
+              ]
+            }
+          ],
+          "pathCandidateSolids": [
+            "EndCap_Top",
+            "Mesh_Top",
+            "RubberRing_Top",
+            "Center",
+            "QuartzTube",
+            "CableProtector"
+          ],
+          "blockedOnlyInTransit": false
+        }
+      },
+      "newlyBlockedChecks": [],
+      "newlyClearChecks": []
+    },
+    "opened": {
+      "label": "移除顶端组件",
+      "pcb": {
+        "file": "Freya-sensor.kicad_pcb",
+        "sha256": "32d05fa9711a70d6f2883d9a92daefd5e6da0a2a88ec1e81267cab58dd58cccc"
+      },
+      "shell": {
+        "file": "Enclosure.step",
+        "sha256": "d352f752751febae24250ee843520657e9a72791d17b1c000fccda2f799a7313",
+        "parts": [
+          {
+            "file": "Enclosure.step",
+            "sha256": "b1e476b227d48ed30a85ecfefc7aad6bba0613a5fd72a7a874691be5ba605d3f"
+          }
+        ]
+      },
+      "modifiedDesignators": [],
+      "solidCount": 5,
+      "partNames": [
+        "Center",
+        "QuartzTube",
+        "EndCap_Bottom",
+        "Mesh_Bottom",
+        "RubberRing_Bottom"
+      ],
+      "checks": {
+        "grove": {
+          "designator": "J1",
+          "direction": "+X",
+          "withdrawalMm": 38.0,
+          "label": "内部 JST PH 4 针",
+          "status": "blocked",
+          "positionMm": {
+            "x": 188.5,
+            "y": -107.5
+          },
+          "pathCollisions": [
+            {
+              "solid": "Center",
+              "overlapVolumeMm3": 5.402166921,
+              "minMm": [
+                193.000029424,
+                -110.8,
+                2.433122568
+              ],
+              "maxMm": [
+                198.000030576,
+                -104.2,
+                3.5
+              ]
+            }
+          ],
+          "entryCollisions": [],
+          "seatedCollisions": [
+            {
+              "solid": "Center",
+              "overlapVolumeMm3": 2.701051048,
+              "minMm": [
+                193.000029424,
+                -110.8,
+                2.433123159
+              ],
+              "maxMm": [
+                195.5,
+                -104.2,
+                3.5
+              ]
+            }
+          ],
+          "pathCandidateSolids": [
+            "Center",
+            "QuartzTube"
+          ],
+          "blockedOnlyInTransit": false
+        }
+      },
+      "changeSummary": "拆下顶盖、滤网、密封圈和护线部分，PCB 仍处于原安装位置。",
+      "newlyBlockedChecks": [],
+      "newlyClearChecks": []
+    },
+    "service": {
+      "label": "PCB 滑出后的维修位置",
+      "pcb": {
+        "file": "Freya-sensor.kicad_pcb",
+        "sha256": "32d05fa9711a70d6f2883d9a92daefd5e6da0a2a88ec1e81267cab58dd58cccc"
+      },
+      "shell": {
+        "file": "Enclosure.step",
+        "sha256": "d352f752751febae24250ee843520657e9a72791d17b1c000fccda2f799a7313",
+        "parts": [
+          {
+            "file": "Enclosure.step",
+            "sha256": "b1e476b227d48ed30a85ecfefc7aad6bba0613a5fd72a7a874691be5ba605d3f"
+          }
+        ]
+      },
+      "modifiedDesignators": [],
+      "solidCount": 5,
+      "partNames": [
+        "Center",
+        "QuartzTube",
+        "EndCap_Bottom",
+        "Mesh_Bottom",
+        "RubberRing_Bottom"
+      ],
+      "checks": {
+        "grove": {
+          "designator": "J1",
+          "direction": "+X",
+          "withdrawalMm": 38.0,
+          "label": "内部 JST PH 4 针",
+          "status": "clear",
+          "positionMm": {
+            "x": 188.5,
+            "y": -107.5
+          },
+          "pathCollisions": [],
+          "entryCollisions": [],
+          "seatedCollisions": [],
+          "pathCandidateSolids": [],
+          "blockedOnlyInTransit": false
+        }
+      },
+      "boardPoseOffsetMm": [
+        15.0,
+        0,
+        0
+      ],
+      "changeSummary": "在拆开顶端后，把 PCB 置于相对外壳沿 X 滑出 15 mm 的维修位置。",
+      "newlyBlockedChecks": [],
+      "newlyClearChecks": [
+        "grove"
+      ]
+    }
+  }
+}

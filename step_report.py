@@ -28,9 +28,11 @@ def connector_row(key, cases):
             f'<small>沿 {escape(base["direction"])} 拔出 {base["withdrawalMm"]:g} mm</small></th>{cells}</tr>')
 
 
-def case_detail(name, case, baseline, show_bounds=False):
+def case_detail(name, case, baseline, show_bounds=False, show_all_hits=False):
     results = []
-    for key in case['newlyBlockedChecks']:
+    keys = ([key for key, check in case['checks'].items() if check['status'] == 'blocked']
+            if show_all_hits else case['newlyBlockedChecks'])
+    for key in keys:
         check = case['checks'][key]
         seated = '受阻' if check['seatedCollisions'] else '通过'
         entry = '受阻' if check['entryCollisions'] else '通过'
@@ -39,7 +41,8 @@ def case_detail(name, case, baseline, show_bounds=False):
         hits = ', '.join(f'<code>{escape(hit["solid"])}</code> ({hit["overlapVolumeMm3"]:g} mm³)'
                          for hit in check['pathCollisions'])
         label = ' ' + escape(check['label']) if 'label' in check else ''
-        results.append(f'<h3>{escape(check["designator"])}{label} 新增干涉</h3>'
+        change = '新增干涉' if key in case['newlyBlockedChecks'] else '受阻'
+        results.append(f'<h3>{escape(check["designator"])}{label} {change}</h3>'
                        f'<p>{location(baseline["checks"][key])} → {location(check)}</p>'
                        f'<div class="path"><span{seated_class}>插到底 <b>{seated}</b></span>'
                        f'<span class="blocked">行程 <b>受阻</b></span>'
@@ -47,15 +50,21 @@ def case_detail(name, case, baseline, show_bounds=False):
         if show_bounds:
             for hit in check['pathCollisions']:
                 axes = ' · '.join(f'{axis} {lo:g}–{hi:g}' for axis, lo, hi in zip('XYZ', hit['minMm'], hit['maxMm']))
-                results.append(f'<p>干涉区域（PCB 坐标，mm） {axes}</p>')
+                part = f' <code>{escape(hit["solid"])}</code>' if len(check['pathCollisions']) > 1 else ''
+                results.append(f'<p>干涉区域（PCB 坐标，mm）{part} {axes}</p>')
+    for key in case.get('newlyClearChecks', []):
+        check = case['checks'][key]
+        results.append(f'<p><strong>{escape(check["designator"])} 恢复通过</strong>，完整直线行程无实体干涉。</p>')
     details = ''.join(results) or '<p>未发现从通过变为受阻的接口。</p>'
     pcb_same = case['pcb']['sha256'] == baseline['pcb']['sha256']
     shell_same = case['shell']['sha256'] == baseline['shell']['sha256']
     pcb_change = '同基准' if pcb_same else '已更换'
     shell_change = '同基准' if shell_same else '已更换'
     changed = '、'.join(map(escape, case['modifiedDesignators'])) or '无'
-    return (f'<article><h2>{LABELS[name]}</h2>{details}'
-            f'<footer>PCB {pcb_change} · 元件改动 {changed}<br>'
+    description = f'<p>{escape(case["changeSummary"])}</p>' if 'changeSummary' in case else ''
+    pcb_label = 'PCB 源文件' if 'placementDeltaMm' in case else 'PCB'
+    return (f'<article><h2>{escape(case.get("label", LABELS.get(name, name)))}</h2>{description}{details}'
+            f'<footer>{pcb_label} {pcb_change} · 元件改动 {changed}<br>'
             f'STEP {shell_change} · {case["solidCount"]} 个实体</footer></article>')
 
 
@@ -64,33 +73,45 @@ def render_report(report):
     baseline = cases['baseline']
     rows = ''.join(connector_row(key, cases) for key in baseline['checks'])
     project = report.get('project')
-    details = ''.join(case_detail(name, case, baseline, show_bounds=bool(project))
-                      for name, case in cases.items() if name != 'baseline')
-    columns = ''.join(f'<th scope="col">{LABELS[name]}</th>' for name in cases)
+    show_all_hits = report.get('showBaselineHits', False)
+    details = ''.join(case_detail(name, case, baseline, show_bounds=bool(project), show_all_hits=show_all_hits)
+                      for name, case in cases.items()
+                      if name != 'baseline' or (show_all_hits and any(check['status'] == 'blocked'
+                                                                      for check in case['checks'].values())))
+    labels = {name: escape(case.get('label', LABELS.get(name, name))) for name, case in cases.items()}
+    columns = ''.join(f'<th scope="col">{label}</th>' for label in labels.values())
     screened = ''.join(f'<p class="note">基准 {escape(check["designator"])} 的路径和 '
                        f'{len(check["pathCandidateSolids"])} 个外壳包围盒相交。经 STEP 实体求交，路径通过。</p>'
                        for check in baseline['checks'].values()
                        if check['status'] == 'clear' and check['pathCandidateSolids'])
     aligned = report['alignment']
     shift = ', '.join(f'{coordinate:g}' for coordinate in aligned['translationMm'])
-    inputs = ''.join(f'<li>{LABELS[name]} · PCB <code>{escape(case["pcb"]["file"])}</code> '
+    inputs = ''.join(f'<li>{labels[name]} · PCB <code>{escape(case["pcb"]["file"])}</code> '
                      f'<code>{case["pcb"]["sha256"][:12]}</code> · STEP <code>{escape(case["shell"]["file"])}</code> '
                      f'<code>{case["shell"]["sha256"][:12]}</code></li>' for name, case in cases.items())
     subtitle = '嘉立创 PCB 坐标与外壳 STEP 实体的改版对比'
     extra = ''
     layout = ''
+    alignment_metadata = ''
+    if 'datumCount' in aligned:
+        alignment_metadata = (f' · {aligned["datumCount"]} 对基准点 · 最大残差 '
+                              f'{aligned["maxResidualMm"]:.4f} mm / 容限 {aligned["toleranceMm"]:g} mm')
     if project:
-        subtitle = f'{escape(project)} · EAGLE PCB 与配套外壳 STEP 改版对比'
+        subtitle = f'{escape(project)} · {escape(report.get("pcbFormat", "EAGLE"))} PCB 与配套外壳 STEP 改版对比'
         counts = report['pcbRecordCounts']
-        worst = max(aligned['observations'], key=lambda observation: observation['residualMm'])
-        x, y, _ = worst['pcbMm']
-        extra = (f'<p>PCB 含 {counts["tracks"]:,} 段走线、{counts["vias"]:,} 条过孔记录。'
-                 f'{aligned["fitDatumCount"]} 对上壳孔确定变换，上下壳共 {aligned["datumCount"]} 个孔轴参与核验。'
-                 f'最大偏差出现在 PCB 孔位 ({x:g}, {y:g}) mm。</p>'
-                 f'<p>两片原始外壳和 PCB 在改版中沿用。USB-C 开口处挡筋净增 '
-                 f'{report["addedEnclosureVolumeMm3"]:g} mm³ 实体。'
-                 f'<a href="{escape(report["upstreamUrl"], quote=True)}">原项目文件</a> '
-                 f'<code>{escape(report["upstreamCommit"][:12])}</code></p>')
+        source = (f'<a href="{escape(report["upstreamUrl"], quote=True)}">原项目文件</a> '
+                  f'<code>{escape(report["upstreamCommit"][:12])}</code>')
+        tracks = f'PCB 含 {counts["tracks"]:,} 段走线、{counts["vias"]:,} 条过孔记录。'
+        if 'alignmentSummary' in report:
+            extra = f'<p>{tracks}{escape(report["alignmentSummary"])}</p><p>{source}</p>'
+        else:
+            worst = max(aligned['observations'], key=lambda observation: observation['residualMm'])
+            x, y, _ = worst['pcbMm']
+            extra = (f'<p>{tracks}'
+                     f'{aligned["fitDatumCount"]} 对上壳孔确定变换，上下壳共 {aligned["datumCount"]} 个孔轴参与核验。'
+                     f'最大偏差出现在 PCB 孔位 ({x:g}, {y:g}) mm。</p>'
+                     f'<p>两片原始外壳和 PCB 在改版中沿用。USB-C 开口处挡筋净增 '
+                     f'{report["addedEnclosureVolumeMm3"]:g} mm³ 实体。{source}</p>')
         layout = '<style>.comparisons{grid-template-columns:1fr}</style>'
     return f'''<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -101,7 +122,7 @@ def render_report(report):
 <div class="scroll"><table><thead><tr><th scope="col">接口</th>{columns}</tr></thead><tbody>{rows}</tbody></table></div>{screened}</section>
 <div class="comparisons">{details}</div>
 <section class="metadata" aria-labelledby="alignment"><h2 id="alignment">数字输入与对齐</h2>
-<p>基准 PCB {report['pcbComponentCount']} 个元件 · {aligned['datumCount']} 对基准点 · 最大残差 {aligned['maxResidualMm']:.4f} mm / 容限 {aligned['toleranceMm']:g} mm</p>
+<p>基准 PCB {report['pcbComponentCount']} 个元件{alignment_metadata}</p>
 <p>CAD → PCB 平移 ({shift}) mm。坐标以 PCB 毫米表示。检查以规定的插头包络和直线行程为准。</p>
 {extra}<ul>{inputs}</ul></section>
 </main></body></html>

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>接口插拔净空 · STEP 改版对比</title><style>
+:root{color-scheme:light;--ink:#1a2d29;--muted:#4f655e;--line:#ccd8d2;--paper:#fff;--page:#edf3ef;--red:#8a3028;--red-bg:#fae8e3;--green:#155d43;--green-bg:#e4f2e9}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--page);font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1040px;margin:0 auto;padding:34px 24px 46px}header{background:#143b34;color:#fff;border-radius:16px;padding:26px 34px;margin-bottom:22px}
+h1{font-size:clamp(28px,5vw,42px);letter-spacing:-.035em;margin:0}header p{margin:2px 0 0;color:#e1ebe5}
+section,article{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 25px}h2{font-size:18px;margin:0 0 12px}h3{font-size:20px;margin:4px 0 0;color:var(--red)}
+table{width:100%;min-width:465px;border-collapse:collapse;text-align:left}td,th{border-bottom:1px solid var(--line);padding:9px 10px}tbody tr:last-child>*{border-bottom:0}thead th{color:var(--muted);font-weight:600}
+small{display:block;color:var(--muted);font-weight:400;margin-top:2px}.badge{border-radius:5px;padding:2px 8px;font-size:13px;font-weight:650;white-space:nowrap}
+.clear{color:var(--green);background:var(--green-bg)}.blocked{color:var(--red);background:var(--red-bg)}.unknown{color:#694c09;background:#fbefcd}.scroll{overflow-x:auto}
+.comparisons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}.comparisons p{margin:4px 0 10px}.path{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:9px 0}
+.path span{border-radius:5px;background:var(--green-bg);color:var(--green);padding:4px 7px;text-align:center;font-size:13px}.path span.blocked{background:var(--red-bg);color:var(--red)}
+footer{border-top:1px solid var(--line);padding-top:9px;color:var(--muted);font-size:13px}.metadata{font-size:13px;color:var(--muted)}.metadata h2{color:var(--ink)}.metadata p{margin:4px 0}ul{margin:6px 0 0;padding-left:1.5em}code{overflow-wrap:anywhere}
+.note{margin:7px 0 0;padding-top:8px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+@media(max-width:650px){main{padding:16px}header,section,article{padding:16px}.comparisons{grid-template-columns:1fr}}
+@media print{body{background:white}main{padding:0}header{background:white;color:var(--ink);border:1px solid var(--line)}header p{color:var(--muted)}article,section{break-inside:avoid}}
+</style><style>.comparisons{grid-template-columns:1fr}</style></head>
+<body><main>
+<header><h1>接口插拔净空</h1><p>Key Ripper · KiCad PCB 与配套外壳 STEP 改版对比</p></header>
+<section aria-labelledby="matrix"><h2 id="matrix">接口检查结果</h2>
+<div class="scroll"><table><thead><tr><th scope="col">接口</th><th scope="col">原始装配</th><th scope="col">仅移动 U2</th></tr></thead><tbody><tr><th scope="row">U2 · USB-C<small>沿 +Y 拔出 16 mm</small></th><td><span class="badge clear">通过</span><small>(45.24, -19.79) mm</small></td><td><span class="badge blocked">受阻</span><small>(48.24, -19.79) mm</small></td></tr></tbody></table></div><p class="note">基准 U2 的路径和 1 个外壳包围盒相交。经 STEP 实体求交，路径通过。</p></section>
+<div class="comparisons"><article><h2>仅移动 U2</h2><p>在同一 PCB 快照上模拟 U2 沿 X 移动 3 mm。</p><h3>U2 USB-C 新增干涉</h3><p>(45.24, -19.79) mm → (48.24, -19.79) mm</p><div class="path"><span class="blocked">插到底 <b>受阻</b></span><span class="blocked">行程 <b>受阻</b></span><span>拔出端 <b>通过</b></span></div><p>相交实体与体积 <code>keyboard</code> (3.81495 mm³)</p><p>干涉区域（PCB 坐标，mm） X 50.8238–52.3687 · Y -17.3927–-15.35 · Z -4.44–-2.04</p><footer>PCB 源文件 同基准 · 元件改动 U2<br>STEP 同基准 · 5 个实体</footer></article></div>
+<section class="metadata" aria-labelledby="alignment"><h2 id="alignment">数字输入与对齐</h2>
+<p>基准 PCB 218 个元件 · 4 对基准点 · 最大残差 0.0000 mm / 容限 0.02 mm</p>
+<p>CAD → PCB 平移 (19.05, -19.05, 0) mm。坐标以 PCB 毫米表示。检查以规定的插头包络和直线行程为准。</p>
+<p>PCB 含 1,563 段走线、220 条过孔记录。从 PCB 安装孔及 STEP 的四条螺孔轴对齐，按作者 CAD 的 PCB 顶面作为 Z 原点。</p><p><a href="https://github.com/bschwind/key-ripper/tree/c7212f1dcad33ca91587b04982b3897250711855">原项目文件</a> <code>c7212f1dcad3</code></p><ul><li>原始装配 · PCB <code>key-ripper.kicad_pcb</code> <code>24043a99564d</code> · STEP <code>keyboard.step + case_feet.step</code> <code>5652bdca6cde</code></li><li>仅移动 U2 · PCB <code>key-ripper.kicad_pcb</code> <code>24043a99564d</code> · STEP <code>keyboard.step + case_feet.step</code> <code>5652bdca6cde</code></li></ul></section>
+</main></body></html>

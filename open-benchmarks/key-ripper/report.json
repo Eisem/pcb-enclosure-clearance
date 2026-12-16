@@ -1,0 +1,191 @@
+{
+  "project": "Key Ripper",
+  "pcbFormat": "KiCad",
+  "upstreamCommit": "c7212f1dcad33ca91587b04982b3897250711855",
+  "upstreamUrl": "https://github.com/bschwind/key-ripper/tree/c7212f1dcad33ca91587b04982b3897250711855",
+  "pcbComponentCount": 218,
+  "pcbRecordCounts": {
+    "vias": 220,
+    "tracks": 1563
+  },
+  "alignment": {
+    "rotationCadToPcb": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "translationMm": [
+      19.05,
+      -19.049999999999997,
+      0.0
+    ],
+    "toleranceMm": 0.02,
+    "datumCount": 4,
+    "datumResidualsMm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "maxResidualMm": 0.0
+  },
+  "alignmentSummary": "从 PCB 安装孔及 STEP 的四条螺孔轴对齐，按作者 CAD 的 PCB 顶面作为 Z 原点。",
+  "showBaselineHits": true,
+  "cases": {
+    "baseline": {
+      "label": "原始装配",
+      "pcb": {
+        "file": "key-ripper.kicad_pcb",
+        "sha256": "24043a99564d0bc3158d92c8f20ce3351ca13ca19cb193d3307416ad47a817a2"
+      },
+      "shell": {
+        "file": "keyboard.step + case_feet.step",
+        "sha256": "5652bdca6cde575d6027d295510afc07be44eadbae810ff81db167eddde94d15",
+        "parts": [
+          {
+            "file": "keyboard.step",
+            "sha256": "617fd3e512acc4e5a45b95951c5bc67190bc3b31fb9c03b9fee089a1a24ffa3a"
+          },
+          {
+            "file": "case_feet.step",
+            "sha256": "629ce6849f496b0142b4ee1874aa9c0163208bc555d5326e91a2c4ba690140ab"
+          }
+        ]
+      },
+      "modifiedDesignators": [],
+      "solidCount": 5,
+      "partNames": [
+        "keyboard",
+        "foot-1",
+        "foot-2",
+        "foot-3",
+        "foot-4"
+      ],
+      "checks": {
+        "usb": {
+          "designator": "U2",
+          "direction": "+Y",
+          "withdrawalMm": 16.0,
+          "label": "USB-C",
+          "status": "clear",
+          "positionMm": {
+            "x": 45.24375,
+            "y": -19.79375
+          },
+          "pathCollisions": [],
+          "entryCollisions": [],
+          "seatedCollisions": [],
+          "pathCandidateSolids": [
+            "keyboard"
+          ],
+          "blockedOnlyInTransit": false
+        }
+      },
+      "newlyBlockedChecks": [],
+      "newlyClearChecks": []
+    },
+    "pcb-only": {
+      "label": "仅移动 U2",
+      "pcb": {
+        "file": "key-ripper.kicad_pcb",
+        "sha256": "24043a99564d0bc3158d92c8f20ce3351ca13ca19cb193d3307416ad47a817a2"
+      },
+      "shell": {
+        "file": "keyboard.step + case_feet.step",
+        "sha256": "5652bdca6cde575d6027d295510afc07be44eadbae810ff81db167eddde94d15",
+        "parts": [
+          {
+            "file": "keyboard.step",
+            "sha256": "617fd3e512acc4e5a45b95951c5bc67190bc3b31fb9c03b9fee089a1a24ffa3a"
+          },
+          {
+            "file": "case_feet.step",
+            "sha256": "629ce6849f496b0142b4ee1874aa9c0163208bc555d5326e91a2c4ba690140ab"
+          }
+        ]
+      },
+      "modifiedDesignators": [
+        "U2"
+      ],
+      "solidCount": 5,
+      "partNames": [
+        "keyboard",
+        "foot-1",
+        "foot-2",
+        "foot-3",
+        "foot-4"
+      ],
+      "checks": {
+        "usb": {
+          "designator": "U2",
+          "direction": "+Y",
+          "withdrawalMm": 16.0,
+          "label": "USB-C",
+          "status": "blocked",
+          "positionMm": {
+            "x": 48.24375,
+            "y": -19.79375
+          },
+          "pathCollisions": [
+            {
+              "solid": "keyboard",
+              "overlapVolumeMm3": 3.814949029,
+              "minMm": [
+                50.823797312,
+                -17.392701245,
+                -4.4400001
+              ],
+              "maxMm": [
+                52.36875,
+                -15.3499999,
+                -2.0399999
+              ]
+            }
+          ],
+          "entryCollisions": [],
+          "seatedCollisions": [
+            {
+              "solid": "keyboard",
+              "overlapVolumeMm3": 3.814949029,
+              "minMm": [
+                50.823797312,
+                -17.392701245,
+                -4.4400001
+              ],
+              "maxMm": [
+                52.36875,
+                -15.3499999,
+                -2.0399999
+              ]
+            }
+          ],
+          "pathCandidateSolids": [
+            "keyboard"
+          ],
+          "blockedOnlyInTransit": false
+        }
+      },
+      "placementDeltaMm": [
+        3.0,
+        0.0
+      ],
+      "changeSummary": "在同一 PCB 快照上模拟 U2 沿 X 移动 3 mm。",
+      "newlyBlockedChecks": [
+        "usb"
+      ],
+      "newlyClearChecks": []
+    }
+  }
+}

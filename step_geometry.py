@@ -114,6 +114,13 @@ class ShellSolid:
     bounds: Bnd_Box
 
 
+def aligned_solid(solid, name, transform):
+    if not BRepCheck_Analyzer(solid).IsValid() or volume(solid) <= VOLUME_EPSILON_MM3:
+        raise ValueError(f'Invalid or empty STEP solid: {name}')
+    aligned = transform_shape(solid, transform)
+    return ShellSolid(name, aligned, bounds(aligned))
+
+
 def read_shell(path, transform):
     reader = STEPControl_Reader()
     if reader.ReadFile(str(path)) != IFSelect_RetDone:
@@ -125,12 +132,8 @@ def read_shell(path, transform):
     imported = reader.OneShape()
     if TopExp_Explorer(imported, TopAbs_FACE, TopAbs_SOLID).More():
         raise ValueError(f'STEP contains faces outside a solid: {path}')
-    result = []
-    for index, solid in enumerate(iter_solids(imported), 1):
-        if not BRepCheck_Analyzer(solid).IsValid() or volume(solid) <= VOLUME_EPSILON_MM3:
-            raise ValueError(f'Invalid or empty solid {index} in {path}')
-        aligned = transform_shape(solid, transform)
-        result.append(ShellSolid(f'solid-{index:02d}', aligned, bounds(aligned)))
+    result = [aligned_solid(solid, f'solid-{index:02d}', transform)
+              for index, solid in enumerate(iter_solids(imported), 1)]
     if not result:
         raise ValueError(f'STEP file contains no closed solid: {path}')
     return result

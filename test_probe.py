@@ -30,3 +30,13 @@ def test_installed_api_contract(tmp_path):
     with zipfile.ZipFile(path) as package:
         package.extractall(tmp_path)
     subprocess.run(['node', str(SOURCE / 'contract.cjs')], cwd=tmp_path, check=True)
+
+
+def test_step_wasm(tmp_path):
+    from build_step import OCCT, TARGET, main
+    if not OCCT.exists() or not shutil.which('node'):
+        pytest.skip('Install replicad-opencascadejs@1.2.1 and Node 22+ to run the WASM suite')
+    main()
+    with zipfile.ZipFile(TARGET) as package:
+        package.extractall(tmp_path)
+    subprocess.run(['node', str(SOURCE / 'step.test.cjs')], cwd=tmp_path, check=True, timeout=90)

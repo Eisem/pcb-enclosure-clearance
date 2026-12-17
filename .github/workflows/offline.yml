@@ -2,6 +2,20 @@ name: Offline clearance regression
 on: [push, pull_request]
 
 jobs:
+  wasm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix artifacts/occt --ignore-scripts --no-audit --no-fund replicad-opencascadejs@1.2.1
+      - run: python -m pip install pytest
+      - run: python -m pytest -q test_probe.py
+
   replay:
     runs-on: ubuntu-latest
     steps:

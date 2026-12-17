@@ -19,9 +19,15 @@ python -B viewer.py
 
 ![Key Ripper 底面 U2 移动 3 mm 后，红色交集出现在开口侧壁](viewer/key-ripper.png)
 
-## 嘉立创 EDA 专业版扩展（试用）
+## Agent 直接检查 STEP（v0.4.0 开发包）
 
-[单包离线运行与 Agent CLI 执行计划](ROADMAP.md)记录了下一阶段的技术验证和发布条件。以下说明适用于当前 v0.2.2。
+[隐藏会话调用与构建说明](extension/probe/STEP.md) · [开发计划](ROADMAP.md)
+
+Agent 可以传入 STEP、位号、基准点和插拔规则。扩展使用内置 OpenCascade WASM 计算实体交集，无需 Python 服务。已在专业版 4.1.128 的隐藏会话从构建包运行入口和内核，验证 J2 原壳通过、加挡筋后仅途中受阻。正式安装后的资源加载和新版三维界面仍待验证。
+
+## 嘉立创 EDA 专业版三维扩展（v0.2.2）
+
+以下是带三维窗口的旧版流程。
 
 安装上述 Python 依赖后运行 `python extension_server.py`。将生成的 `artifacts/plugin/clearance-v0.2.2.eext` 导入本机扩展管理器。扩展包包含与本机服务配对的密钥，请勿公开分发该包或同目录的 `.pairing`。仅需离线回放时可用 `python extension_server.py --build-only`。
 

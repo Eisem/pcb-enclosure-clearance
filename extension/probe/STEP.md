@@ -1,0 +1,52 @@
+# 隐藏会话中的 STEP 检查
+
+v0.4.0 沿用 v0.3.0 自检包 UUID，新增 `external.clearance.check`。使用 v0.2.2 三维插件时仍按其独立说明操作。本开发包返回数据，暂未把实体网格接入三维查看器。
+
+## 在 PowerShell 7 调用
+
+在仓库根目录运行。目标会话需已激活测试 PCB，未选中器件时也可按位号查询。请使用 `session list` 中的目标会话 ID。推荐用 `-PcbId` 限定当前 PCB，避免对错误文档执行检查。
+
+```powershell
+$cli = "$env:LOCALAPPDATA\Programs\lceda-pro\lceda-pro.exe"
+& $cli session list
+$params = @{
+  Session = '<目标会话 ID>'
+  Designator = 'J2'
+  Rules = 'step-demo/rules.json'
+  Alignment = 'step-demo/alignment.json'
+}
+./check-step.ps1 @params -TestBuild -Shell step-demo/housing-v1.step
+./check-step.ps1 @params -TestBuild -Shell step-demo/housing-v1.step,step-demo/j2-rib.step
+```
+
+- `-TestBuild` 仅在独立开发会话对可信的本地构建使用。脚本读取 `artifacts/plugin/clearance-step.eext`，在 CLI 内加载原始入口，临时注册独立命名空间，用 CLI 文件 API 读取从包中解出的 WASM。调用结束注销临时接口并清理临时 WASM 文件。无需前台安装、HTTP 端口或 Python 服务。
+- 已安装 v0.4.0 时去掉 `-TestBuild` 即调用正式命名空间。该模式仍待真实安装验证。v0.3.0 只能使用 `-ValidateInput` 核对传输，不支持实体求交。
+- STEP 总量不超过 512 KiB 时，脚本经标准输入直接传递文件内容。超过此阈值时，CLI 脚本需要能读取显式指定的本机路径，插件收到的仍是内容。开发版接受最多 64 个文件，合计上限 16 MiB。不保证所有设备或所有大小的文件都能成功。客户端脚本本身上限 1 MiB。
+- 输出为官方 CLI 的 JSON。先检查外层 `ok` 和 `value.ok`。有效检查的 `value.check.status` 为 `clear` 或 `blocked`，两者退出码均为 0。调用失败返回非零，查看 `error` 或 `value.error`。不要将失败当作通过。
+
+## 输入与计算约定
+
+直接调用时传入 `{pcbId, rule, alignment, files}`。其中 pcbId 可省略，rule 为 [checks](../../step-demo/rules.json) 中的一条，alignment 为[基准点配置](../../step-demo/alignment.json)，files 为若干 `{name, base64}`，base64 只包含 STEP 原始字节的编码。
+
+基准点用于刚体配准，所有对应点都要满足公差。插件使用当前 PCB 器件的 XY 坐标，核对层和角度。插头包络相对器件原点，按 PCB 全局轴给出，支持沿 ±X、±Y、±Z 单轴直线运动。按就位、外端、全程扫掠盒分别与每个 STEP 实体求交。交集体积大于 1e-7 mm³ 计为受阻。结果按实体报告，不合并重叠实体的体积。当前模型不覆盖任意旋转插拔或真实插头曲面。
+
+## 构建和验证
+
+开发机使用 Python 标准库、npm 和 Node.js 22 或更新版本。下载依赖仅发生在构建阶段。
+
+```powershell
+npm install --prefix artifacts/occt --ignore-scripts --no-audit --no-fund replicad-opencascadejs@1.2.1
+python build_step.py
+python -m pytest -q test_probe.py
+```
+
+构建器按 SHA-256 核对固定版本的 JavaScript 和 WASM，将 Embind 动态函数改为静态调用，并保留包内许可文件。变更内核版本时需重新审核生成代码、许可和分发要求，并重新执行回归。构建产物仅供开发测试。
+
+专业版 4.1.128 隐藏会话实测使用 J2 顶层、0°、X 71.120 mm、Y 25.400 mm，沿 +X 移动 20 mm，四组基准点最大偏差为零。
+
+| 输入 | 实体 | 结果 | 本次 CLI 返回耗时 |
+| --- | ---: | --- | ---: |
+| housing-v1.step | 15 | 通过 | 954 ms |
+| 同一外壳加 j2-rib.step | 16 | 仅途中受阻，交集从 [80,24,3] 到 [82,27.4,5] mm，体积 13.6 mm³ | 614 ms |
+
+错误 PCB 标识返回 `PCB_MISMATCH`。另用五份文件触发大文件路径，得到 34 个实体。自动化测试用快照模拟 PCB，运行打包后的真实 WASM，对照九组参考结果并验证异常输入、并发拒绝和失败恢复。以上耗时为单次观察，不能作为性能承诺。

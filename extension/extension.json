@@ -1,0 +1,19 @@
+{
+  "name": "pcb-enclosure-clearance",
+  "displayName": "装得上 · 接口净空检查",
+  "description": "读取当前 PCB 选中器件，定位原生 3D 预览，在扩展窗口用本机 STEP 引擎检查插拔路径。",
+  "uuid": "46ea9b6102ac4efcb21ed07650845b0d",
+  "version": "0.2.2",
+  "publisher": "Eisem",
+  "engines": {"eda":"^4.1.118"},
+  "categories": "Other",
+  "keywords": ["PCB", "STEP"],
+  "activationEvents": {},
+  "entry": "./dist/index",
+  "dependentExtensions": {},
+  "headerMenus": {"pcb":[{"id":"clearancePcb","title":"装得上","menuItems":[
+    {"id":"readPort","title":"读取选中接口","registerFn":"showSelection"},
+    {"id":"focusPort","title":"原生 3D 定位","registerFn":"focusConnector"},
+    {"id":"inspectPort","title":"三维净空检查","registerFn":"inspectConnector"}
+  ]}]}
+}

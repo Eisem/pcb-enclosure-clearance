@@ -133,7 +133,7 @@ export function viewport(canvas) {
   }
   function load(project){
     discard(()=>true)
-    if(!project.shell.length) return draw()
+    if(!project.shell.length && !project.components.length) return draw()
     for(const part of project.shell) add('shell',part,[.55,.69,.84,.82])
     const points=project.components.flatMap(p=>[p.x,p.y,0])
     add('board',{points},[.17,.92,.72,.82],gl.POINTS)

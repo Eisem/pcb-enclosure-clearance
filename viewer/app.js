@@ -25,7 +25,9 @@ async function task(fn){
   finally{ $('panel').disabled=false }
 }
 async function request(path,body){
-  const response=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+  const response=window.clearanceBridge
+    ? await window.clearanceBridge.request(path,body)
+    : await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
   const data=await response.json()
   if(!response.ok) throw Error(data.error||'本地服务出错')
   return data
@@ -52,7 +54,7 @@ async function fileData(file){
 }
 async function input(){
   if(!custom) return {example:$('scene').value}
-  const files=[$('pcb').files[0],...$('cad').files]
+  const files=[window.clearanceBridge?.boardFile || $('pcb').files[0],...$('cad').files]
   if(!files[0]||files.length<2) throw Error('请选择一块 PCB 和至少一个 STEP。')
   if(files.reduce((n,f)=>n+f.size,0)>71*1024**2) throw Error('文件合计不能超过 71 MiB。')
   const options={mode:$('mode').value,ref:$('linkref').value.trim()}
@@ -91,6 +93,9 @@ async function check(){
     plugAtSeatMm:{minMm:v.slice(0,3),maxMm:v.slice(3)}}
   status('求交中','正在计算插头全行程与各个外壳实体的交集。')
   const result=await request('/check',{token:project.token,rule})
+  displayResult(c,rule,result)
+}
+function displayResult(c,rule,result){
   view.show(result)
   const r=result.check,blocked=r.status==='blocked'
   const summary=r.pathCollisions.map(h=>h.solid+'  ·  '+Number(h.overlapVolumeMm3.toPrecision(6))+' mm³').join('　 /　')
@@ -127,6 +132,11 @@ async function load(){
   project.components.sort((a,b)=>rank(a)-rank(b)||a.ref.localeCompare(b.ref,'en',{numeric:true}))
   $('ref').replaceChildren(...project.components.map((c,i)=>new Option(c.ref+'　'+(labels.get(c.ref)||c.footprint||''),i)))
   if(!custom) $('ref').value=project.components.findIndex(c=>c.ref===(project.rules.find(r=>r.id==='usb')||project.rules[0]).designator)
+  else if(window.clearanceBridge?.ref){
+    const i=project.components.findIndex(c=>c.ref===window.clearanceBridge.ref)
+    if(i<0) throw Error('未找到所选位号')
+    $('ref').value=i
+  }
   $('settings').hidden=false
   select()
   if(!custom) await check()
@@ -166,6 +176,10 @@ $('focus').onclick=()=>view.fit(report?'path':'marker')
 $('detail').onclick=()=>view.fit('hit')
 for(const el of layers) el.onchange=()=>view.toggle(el.dataset.layer,el.checked)
 $('save').onclick=()=>{
+  if(window.clearanceBridge){
+    const blob=new Blob([JSON.stringify(report,null,2)],{type:'application/json'})
+    return eda.sys_FileSystem.saveFile(blob,'clearance.json')
+  }
   const link=document.createElement('a')
   link.href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}))
   link.download='clearance.json'
@@ -174,7 +188,10 @@ $('save').onclick=()=>{
 }
 try{
   view=viewport($('model'))
-  task(load)
+  if(window.clearanceBridge) {
+    tab(true)
+    window.clearanceBridge.connect().catch(e=>status('无法读取',e.message,'error'))
+  } else task(load)
 }catch(e){
   $('panel').disabled=true
   status('无法显示',e.message,'error')

@@ -201,6 +201,10 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header('Content-Type', mime + '; charset=utf-8')
         self.send_header('Content-Length', str(len(data)))
         self.send_header('Cache-Control', 'no-store')
+        if self.is_extension_endpoint():
+            self.send_header('Access-Control-Allow-Origin', '*')
+            self.send_header('Access-Control-Allow-Headers', 'Content-Type, X-Clearance-Key')
+            self.send_header('Access-Control-Allow-Methods', 'POST, OPTIONS')
         self.send_header('Content-Security-Policy', "default-src 'self'; frame-ancestors 'none'; object-src 'none'")
         self.end_headers()
         self.wfile.write(data)
@@ -213,26 +217,64 @@ class Handler(BaseHTTPRequestHandler):
         filename, mime = ASSETS[self.path]
         self.reply(200, (ROOT / 'viewer' / filename).read_bytes(), mime)
 
+    def is_extension_endpoint(self):
+        return bool(getattr(self.server, 'extension_key', None)) and self.path in ('/extension/load', '/extension/check')
+
+    def do_OPTIONS(self):
+        if self.is_extension_endpoint():
+            return self.reply(204, b'')
+        self.reply(403, {})
+
     def do_POST(self):
         with self.geometry_lock:
             self.handle_project()
 
+    def read_payload(self):
+        limit = 96 * 1024 ** 2
+        encoding = self.headers.get('Transfer-Encoding', '').lower()
+        if not encoding:
+            size = int(self.headers.get('Content-Length', '0'))
+            if not 0 < size <= limit:
+                raise ValueError('请求为空或超过 96 MiB')
+            return json.loads(self.rfile.read(size))
+        # The desktop client streams POST bodies without a Content-Length.
+        if not self.is_extension_endpoint() or encoding != 'chunked' or 'Content-Length' in self.headers:
+            raise ValueError('不支持的请求编码')
+        body = bytearray()
+        for _ in range(65536):
+            line = self.rfile.readline(128)
+            chunk = line.partition(b';')[0].strip()
+            if not line.endswith(b'\r\n') or not chunk or chunk.strip(b'0123456789abcdefABCDEF'):
+                raise ValueError('无效的分块长度')
+            size = int(chunk, 16)
+            if size > limit - len(body):
+                raise ValueError('请求超过 96 MiB')
+            block = self.rfile.read(size)
+            if len(block) != size or self.rfile.read(2) != b'\r\n':
+                raise ValueError('分块数据不完整')
+            if not size:
+                return json.loads(body)
+            body.extend(block)
+        raise ValueError('请求分块过多')
+
     def handle_project(self):
         host = f'127.0.0.1:{self.server.server_port}'
-        if (self.headers.get('Host') != host or self.headers.get('Origin') != 'http://' + host
+        permitted = self.headers.get('Origin') == 'http://' + host
+        if self.is_extension_endpoint():
+            permitted = secrets.compare_digest(self.headers.get('X-Clearance-Key', '').encode(),
+                                                self.server.extension_key.encode())
+        if (self.headers.get('Host') != host or not permitted
                 or self.headers.get('Content-Type') != 'application/json'):
             return self.reply(403, {'error': '仅接受本机页面请求'})
         try:
-            size = int(self.headers['Content-Length'])
-            if not 0 < size <= 96 * 1024 ** 2:
-                raise ValueError('请求超过 96 MiB')
-            data = json.loads(self.rfile.read(size))
-            if self.path == '/load':
+            data = self.read_payload()
+            route = self.path.removeprefix('/extension') if self.is_extension_endpoint() else self.path
+            if route == '/load':
                 project = example(data['example']) if 'example' in data else upload(data)
                 result = project.preview()
                 result['token'] = secrets.token_hex(16)
                 self.server.workspace = (result['token'], project)
-            elif self.path == '/check':
+            elif route == '/check':
                 token, project = getattr(self.server, 'workspace', (None, None))
                 if not token or data['token'] != token:
                     raise ValueError('工程已替换，请重新导入')
@@ -243,6 +285,8 @@ class Handler(BaseHTTPRequestHandler):
         except (BrokenPipeError, ConnectionResetError):
             return
         except Exception as error:
+            if self.is_extension_endpoint():
+                self.log_error("Extension request failed: %s: %.180s", type(error).__name__, str(error))
             self.reply(400, {'error': str(error) or type(error).__name__})
 
 

@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<style>body{background:#10202e;color:#edf6fa;font:16px/1.6 system-ui;padding:22px}pre{white-space:pre-wrap;color:#6de4ca}</style>
+<h2>离线运行环境自检</h2><p>读取包内 add.wasm，计算 19 + 23。预期值为 42。此项不验证 STEP 运算。</p>
+<pre id="result"></pre>
+<script>
+__WASM_PROBE__
+const log = (name, data) => document.getElementById('result').textContent+=name+' '+JSON.stringify(data)+'\n'
+async function run() {
+  log('窗口',await wasmProbe())
+  let url, worker
+  try {
+    const file=await eda.sys_FileSystem.getExtensionFile('assets/add.wasm')
+    const bytes=await file.arrayBuffer()
+    const source=`onmessage=async e=>{
+      try {const {instance}=await WebAssembly.instantiate(e.data)
+        postMessage({value:instance.exports.add(19,23)})}
+      catch(e){postMessage({error:String(e)})}}`
+    url=URL.createObjectURL(new Blob([source],{type:'text/javascript'}))
+    worker=new Worker(url)
+    log('Worker',await new Promise((resolve,reject)=>{
+      const timer=setTimeout(()=>reject(Error('超时')),5000)
+      worker.onmessage=e=>{clearTimeout(timer);resolve(e.data)}
+      worker.onerror=e=>{clearTimeout(timer);reject(Error(e.message))}
+      worker.postMessage(bytes,[bytes])
+    }))
+  } catch(e){log('Worker',String(e))}
+  finally{worker?.terminate();if(url)URL.revokeObjectURL(url)}
+}
+run()
+</script></html>

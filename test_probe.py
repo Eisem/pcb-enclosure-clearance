@@ -1,0 +1,32 @@
+import json
+import shutil
+import subprocess
+import zipfile
+
+import pytest
+
+from build_probe import ROOT, SOURCE, build
+
+
+def test_standalone_package(tmp_path):
+    path = tmp_path / 'test.eext'
+    build(path)
+    with zipfile.ZipFile(path) as package:
+        assert set(package.namelist()) == {'extension.json', 'assets/add.wasm',
+                                           'iframe/index.html', 'dist/index.js'}
+        manifest = json.loads(package.read('extension.json'))
+        assert manifest['uuid'] != json.loads((ROOT / 'extension/extension.json').read_text(
+            encoding='utf8'))['uuid']
+        for name in package.namelist():
+            contents = package.read(name)
+            assert not any(token in contents for token in (
+                b'__WASM_PROBE__', b'sys_ClientUrl', b'127.0.0.1', b'X-Clearance-Key'))
+
+
+@pytest.mark.skipif(not shutil.which('node'), reason='Requires Node.js')
+def test_installed_api_contract(tmp_path):
+    path = tmp_path / 'test.eext'
+    build(path)
+    with zipfile.ZipFile(path) as package:
+        package.extractall(tmp_path)
+    subprocess.run(['node', str(SOURCE / 'contract.cjs')], cwd=tmp_path, check=True)

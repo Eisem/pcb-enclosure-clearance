@@ -8,6 +8,7 @@ param(
     [string]$PcbId,
     [string]$Cli = "$env:LOCALAPPDATA\Programs\lceda-pro\lceda-pro.exe",
     [switch]$ValidateInput,
+    [switch]$IncludeScene,
     [switch]$TestBuild
 )
 $ErrorActionPreference = 'Stop'
@@ -36,6 +37,7 @@ $inputData = @{
     files=$files
 }
 if ($PcbId) { $inputData.pcbId = $PcbId }
+if ($IncludeScene) { $inputData.includeScene = $true }
 $json = $inputData | ConvertTo-Json -Depth 32 -Compress -EscapeHandling EscapeNonAscii
 $body = Get-Content -Raw -LiteralPath "$PSScriptRoot/extension/probe/check-cli.js"
 $script = "const request = JSON.parse(" + (ConvertTo-Json -InputObject $json -Compress) + ");`n" +

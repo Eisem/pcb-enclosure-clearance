@@ -55,7 +55,7 @@ async function inspect(options={}) {
       return failure('DOCUMENT_CHANGED','读取时文档已切换。')
     return {ok:true,pcbId:doc.uuid,componentCount:items.length,component:{
       designator:ref,primitiveId:c.getState_PrimitiveId(),layer,rotationDeg,
-      xMm:x*0.0254,yMm:y*0.0254}}
+      xMil:x,yMil:y,xMm:x*0.0254,yMm:y*0.0254}}
   } catch(e) { return failure('EDA_ERROR',String(e.message || e)) }
 }
 

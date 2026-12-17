@@ -56,6 +56,21 @@ async function verify(){
   const {check}=await pending
   assert.equal(check.pathCollisions[0].overlapVolumeMm3,13.6)
   assert.equal(check.blockedOnlyInTransit,true)
+  const rendered=await api.check({...request,includeScene:true})
+  assert.ok(rendered.ok,JSON.stringify(rendered.error))
+  const {scene,result}=rendered.replay
+  assert.equal(scene.shell.length,16)
+  assert.equal(result.hits.length,1)
+  assert.deepEqual(result.check,check)
+  for(const part of [...scene.shell,...result.hits]) {
+    assert.ok(part.indices.length>=3 && part.indices.length%3===0)
+    assert.ok(part.indices.every(n=>Number.isInteger(n)&&n>=0&&n<part.points.length/3))
+  }
+  for(let axis=0;axis<3;axis++){
+    const coords=result.hits[0].points.filter((_,i)=>i%3===axis)
+    assert.ok(Math.abs(Math.min(...coords)-check.pathCollisions[0].minMm[axis])<1e-6)
+    assert.ok(Math.abs(Math.max(...coords)-check.pathCollisions[0].maxMm[axis])<1e-6)
+  }
   assert.equal(loads,1)
   for(const withdrawalMm of [0,-1,NaN]){
     const rule={...request.rule,withdrawalMm}

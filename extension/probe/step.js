@@ -52,7 +52,36 @@ function scope(fn) {
   try { return fn(value=>{handles.push(value);return value}) }
   finally { for(const value of handles.reverse()) value.delete() }
 }
-function evaluate(oc,files,alignment,boxes) {
+// Mesh only for display, after the solid operations have finished.
+function mesh(oc,shape,name) {
+  return scope(own=>{
+    const mesher=own(new oc.BRepMesh_IncrementalMesh(shape,0.035,false,0.24,false))
+    requireStep(mesher.IsDone(),'Cannot mesh '+name)
+    const {TopAbs_FACE,TopAbs_SHAPE}=oc.TopAbs_ShapeEnum
+    const faces=own(new oc.TopExp_Explorer(shape,TopAbs_FACE,TopAbs_SHAPE))
+    const points=[],indices=[]
+    for(;faces.More();faces.Next()) scope(keep=>{
+      const face=keep(oc.TopoDS.Face(keep(faces.Current())))
+      const location=keep(new oc.TopLoc_Location())
+      const data=keep(oc.BRep_Tool.Triangulation(face,location,0))
+      const transform=keep(location.Transformation())
+      const base=points.length/3-1
+      const reversed=face.Orientation()===oc.TopAbs_Orientation.TopAbs_REVERSED
+      const nodes=data.NbNodes(), triangles=data.NbTriangles()
+      for(let i=1;i<=nodes;i++) scope(take=>{
+        const p=take(take(data.Node(i)).Transformed(transform))
+        points.push(p.X(),p.Y(),p.Z())
+      })
+      for(let i=1;i<=triangles;i++) scope(take=>{
+        const t=take(data.Triangle(i))
+        indices.push(base+t.Value(1),base+t.Value(reversed?3:2),base+t.Value(reversed?2:3))
+      })
+    })
+    requireStep(indices.length && points.every(Number.isFinite),'Invalid mesh '+name)
+    return {name,points,indices}
+  })
+}
+function evaluate(oc,files,alignment,boxes,graphics={}) {
   const {TopAbs_SOLID,TopAbs_FACE,TopAbs_SHAPE}=oc.TopAbs_ShapeEnum
   const mass=shape=>scope(own=>{
     const props=own(new oc.GProp_GProps())
@@ -99,6 +128,7 @@ function evaluate(oc,files,alignment,boxes) {
           mass(raw)>1e-7,'Invalid STEP solid')
         const solid=take(take(new oc.BRepBuilderAPI_Transform(raw,transform,true,false)).Shape())
         solidCount++
+        const name=(index+1)+' · solid-'+String(n).padStart(2,'0')
         const extent=bounds(solid)
         for(const probe of probes) {
           if(!overlaps(extent,probe.box)) continue
@@ -108,11 +138,14 @@ function evaluate(oc,files,alignment,boxes) {
           const volume=mass(hit)
           if(volume<=1e-7) continue
           const [minMm,maxMm]=bounds(hit).map(p=>p.map(v=>Number(v.toFixed(9))))
-          probe.hits.push({solid:(index+1)+' · solid-'+String(n).padStart(2,'0'),
+          if(probe.name==='sweep') graphics.hits?.push(mesh(oc,hit,name))
+          probe.hits.push({solid:name,
             overlapVolumeMm3:Number(volume.toFixed(9)),minMm,maxMm})
         }
+        graphics.shell?.push(mesh(oc,solid,name))
       })
     }))
+    if(!probes.length) return {solidCount}
     const [pathCollisions,entryCollisions,seatedCollisions]=probes.map(p=>p.hits)
     return {solidCount,pathCollisions,entryCollisions,seatedCollisions,
       status:pathCollisions.length?'blocked':'clear',
@@ -147,15 +180,26 @@ async function checkStep(request) {
       engine=await Module({bytes})
     }
     stage='GEOMETRY_FAILED'
-    const result=evaluate(engine,files,transform,boxes)
+    const graphics=request.includeScene===true ? {shell:[],hits:[]} : {}
+    const result=evaluate(engine,files,transform,boxes,graphics)
     const last=await inspect({...query,pcbId:first.pcbId})
     if(!last.ok || JSON.stringify(first.component)!==JSON.stringify(last.component))
       return failure('DOCUMENT_CHANGED','Connector changed during the check')
     const {designator,xMm,yMm}=first.component
     const check={designator,positionMm:{x:xMm,y:yMm},direction:rule.withdrawalDirection,
       withdrawalMm:rule.withdrawalMm,...result}
-    return {ok:true,engine:'OCCT WASM',pcbId:first.pcbId,component:first.component,rule,
-      registration:transform,sources:files.map(f=>f.name),check}
+    const sources=files.map(f=>f.name)
+    const response={ok:true,engine:'OCCT WASM',pcbId:first.pcbId,component:first.component,rule,
+      registration:transform,sources,check}
+    if(graphics.shell) {
+      const {layer,primitiveId,rotationDeg,xMil,yMil}=first.component
+      const selection={pcbId:first.pcbId,primitiveId,designator,layer,rotationDeg,xMil,yMil}
+      const components=[{ref:designator,x:xMm,y:yMm,layer,angle:rotationDeg}]
+      response.replay={format:'clearance-scene-v1',selection,rule,sources,
+        scene:{components,outline:[],shell:graphics.shell,registration:transform,rules:[rule]},
+        result:{check,boxes,hits:graphics.hits}}
+    }
+    return response
   } catch(e) {
     if(stage==='GEOMETRY_FAILED') engine=undefined
     return failure(stage,String(e?.message||e))

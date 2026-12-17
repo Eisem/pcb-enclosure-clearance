@@ -23,7 +23,7 @@ python -B viewer.py
 
 [隐藏会话调用与构建说明](extension/probe/STEP.md) · [开发计划](ROADMAP.md)
 
-Agent 可以传入 STEP、位号、基准点和插拔规则。三维窗口与 CLI 共用包内 OpenCascade WASM 计算实体交集，无需 Python 服务。专业版 4.1.128 隐藏会话实测 J2 原壳通过，加挡筋后仅途中受阻。加上 `-IncludeScene` 可导出带网格的回放。打包后的窗口已在模拟 EDA 环境的无头浏览器中验证，仍需在安装后的客户端中验收。
+Agent 可以传入 STEP、位号、基准点和插拔规则。三维窗口与 CLI 共用包内 OpenCascade WASM 计算实体交集，无需 Python 服务。专业版 4.1.128 隐藏会话实测 J2 原壳通过，加挡筋后仅途中受阻。加上 `-IncludeScene` 可导出带网格的回放。安装版已在关闭外部交互的情况下通过新建隐藏会话和客户端三维菜单验收。升级前的会话可能保留旧接口，请重新打开测试板并更新会话 ID。
 
 ## 嘉立创 EDA 专业版三维扩展（v0.2.2）
 

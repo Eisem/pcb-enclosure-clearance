@@ -19,6 +19,25 @@ python -B viewer.py
 
 ![Key Ripper 底面 U2 移动 3 mm 后，红色交集出现在开口侧壁](viewer/key-ripper.png)
 
+## 嘉立创 EDA 专业版扩展（试用）
+
+[单包离线运行与 Agent CLI 执行计划](ROADMAP.md)记录了下一阶段的技术验证和发布条件。以下说明适用于当前 v0.2.2。
+
+安装上述 Python 依赖后运行 `python extension_server.py`。将生成的 `artifacts/plugin/clearance-v0.2.2.eext` 导入本机扩展管理器。扩展包包含与本机服务配对的密钥，请勿公开分发该包或同目录的 `.pairing`。仅需离线回放时可用 `python extension_server.py --build-only`。
+
+在 PCB 编辑页只选一个连接器本体，从「装得上」菜单读取接口、定位原生 3D 预览或打开「三维净空检查」。
+
+- **本机计算**需要保持服务运行并允许扩展外部交互。窗口读取打开时的 PCB 快照，导入 STEP 后按[对齐说明](viewer/README.md)设置基准和插拔规则。修改 PCB 后请重新打开窗口。服务监听 `127.0.0.1:8777`，按 Ctrl+C 停止。
+- **离线回放**可在检查窗口保存 PCB 快照，用下方命令生成三维报告，再从窗口的「离线三维报告」选择 `scene.json`。使用自己的快照时需替换位号、外壳、基准和规则。回放会重新读取选中接口，核对 PCB、图元、位号、位置、角度和层。其他器件和外壳的变化不会自动检测。
+
+以下示例使用仓库中的 J2 快照。仅加载 housing-v1.step 时通过，增加挡筋后仅在途中受阻，扫掠体与挡筋的交集为 13.6 mm³。
+
+在专业版 4.1.128 中复现时，选中测试板 J2，打开「高级 → 装得上 → 三维净空检查」。在外壳选择框中先进入 `step-demo` 目录，按住 Ctrl 选中 `housing-v1.step` 和 `j2-rib.step`。规则选 `rules.json`，基准点选 `alignment.json`。点击「导入并预览」，确认显示 16 个实体，核对 J2 沿 +X 拔出 20 mm 后点击「检查插拔路径」。导出的 JSON 可复用检查规则，离线三维回放则需要下方命令依据当前板快照生成的 `scene.json`。
+
+```powershell
+python eda_selected.py --snapshot side-demo/before.json --ref J2 --shell step-demo/housing-v1.step step-demo/j2-rib.step --alignment step-demo/alignment.json --rules step-demo/rules.json --out artifacts/replay-check
+```
+
 ## 公开 PCB 与 STEP 装配回归
 
 | 项目 | 回归结果 |

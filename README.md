@@ -19,11 +19,11 @@ python -B viewer.py
 
 ![Key Ripper 底面 U2 移动 3 mm 后，红色交集出现在开口侧壁](viewer/key-ripper.png)
 
-## Agent 直接检查 STEP（v0.4.0 开发包）
+## 离线三维检查与 Agent 调用（v0.5.0 开发包）
 
 [隐藏会话调用与构建说明](extension/probe/STEP.md) · [开发计划](ROADMAP.md)
 
-Agent 可以传入 STEP、位号、基准点和插拔规则。扩展使用内置 OpenCascade WASM 计算实体交集，无需 Python 服务。已在专业版 4.1.128 的隐藏会话从构建包运行入口和内核，验证 J2 原壳通过、加挡筋后仅途中受阻。正式安装后的资源加载和新版三维界面仍待验证。
+Agent 可以传入 STEP、位号、基准点和插拔规则。三维窗口与 CLI 共用包内 OpenCascade WASM 计算实体交集，无需 Python 服务。专业版 4.1.128 隐藏会话实测 J2 原壳通过，加挡筋后仅途中受阻。加上 `-IncludeScene` 可导出带网格的回放。打包后的窗口已在模拟 EDA 环境的无头浏览器中验证，仍需在安装后的客户端中验收。
 
 ## 嘉立创 EDA 专业版三维扩展（v0.2.2）
 

@@ -1,6 +1,6 @@
 # 隐藏会话中的 STEP 检查
 
-v0.4.0 沿用 v0.3.0 自检包 UUID，新增 `external.clearance.check`。使用 v0.2.2 三维插件时仍按其独立说明操作。本开发包返回数据，暂未把实体网格接入三维查看器。
+v0.5.0 将 `external.clearance.check`、三维窗口和 OCCT WASM 打入同一个 `artifacts/plugin/clearance-step.eext`。安装会升级同 UUID 的 v0.3.0 自检包，保留独立的 v0.2.2 服务版。离线版无需启动本机计算服务。
 
 ## 在 PowerShell 7 调用
 
@@ -20,9 +20,24 @@ $params = @{
 ```
 
 - `-TestBuild` 仅在独立开发会话对可信的本地构建使用。脚本读取 `artifacts/plugin/clearance-step.eext`，在 CLI 内加载原始入口，临时注册独立命名空间，用 CLI 文件 API 读取从包中解出的 WASM。调用结束注销临时接口并清理临时 WASM 文件。无需前台安装、HTTP 端口或 Python 服务。
-- 已安装 v0.4.0 时去掉 `-TestBuild` 即调用正式命名空间。该模式仍待真实安装验证。v0.3.0 只能使用 `-ValidateInput` 核对传输，不支持实体求交。
+- 已安装 v0.5.0 时去掉 `-TestBuild` 即调用正式命名空间。该模式仍待真实安装验证。v0.3.0 只能使用 `-ValidateInput` 核对传输，不支持实体求交。
 - STEP 总量不超过 512 KiB 时，脚本经标准输入直接传递文件内容。超过此阈值时，CLI 脚本需要能读取显式指定的本机路径，插件收到的仍是内容。开发版接受最多 64 个文件，合计上限 16 MiB。不保证所有设备或所有大小的文件都能成功。客户端脚本本身上限 1 MiB。
 - 输出为官方 CLI 的 JSON。先检查外层 `ok` 和 `value.ok`。有效检查的 `value.check.status` 为 `clear` 或 `blocked`，两者退出码均为 0。调用失败返回非零，查看 `error` 或 `value.error`。不要将失败当作通过。
+
+## 三维检查与回放
+
+安装后在 PCB 的「高级 → 装得上 · 离线 → 三维净空检查」打开窗口。可先对照内置 J2 原壳和加挡筋示例。检查当前 PCB 时，导入外壳 STEP，确认坐标系或填写对应基准点，预览后核对位号、方向、行程与插头包络。点击「检查插拔路径」，再选「干涉区」查看红色交集。移动器件后需重新导入预览。窗口的「导出 JSON」保存检查报告。
+
+要回放 Agent 的检查，沿用上文的 `$params`，仅保存返回值中的 `value.replay`，然后在窗口中打开该 JSON。
+
+```powershell
+$raw = ./check-step.ps1 @params -TestBuild -IncludeScene -Shell step-demo/housing-v1.step,step-demo/j2-rib.step
+$reply = $raw | ConvertFrom-Json
+if (!$reply.ok -or !$reply.value.ok -or !$reply.value.replay) { throw 'Missing replay scene' }
+$reply.value.replay | ConvertTo-Json -Depth 30 -Compress | Set-Content -Encoding utf8 scene.json
+```
+
+直接调用 API 时设置 `includeScene: true`。回放包含目标器件、外壳及交集网格，记录检查当时的位置。大模型会显著增加输出体积，批量检查建议保留默认摘要和碰撞明细。回放文件包含设计几何，分享前请核对内容。
 
 ## 输入与计算约定
 

@@ -15,6 +15,14 @@ jobs:
       - run: npm install --prefix artifacts/occt --ignore-scripts --no-audit --no-fund replicad-opencascadejs@1.2.1
       - run: python -m pip install pytest
       - run: python -m pytest -q test_probe.py
+      - name: Exercise packaged WebGL viewer and WASM worker
+        run: |
+          npm install --prefix artifacts/ui-test --ignore-scripts --no-audit --no-fund playwright-core@1.55.0
+          python -m zipfile -e artifacts/plugin/clearance-step.eext artifacts/ui-test/unpacked
+          export NODE_PATH="$PWD/artifacts/ui-test/node_modules"
+          export BROWSER_EXE="$(command -v google-chrome)"
+          cd artifacts/ui-test/unpacked
+          node ../../../extension/probe/viewer.test.cjs
 
   replay:
     runs-on: ubuntu-latest

@@ -1,17 +1,10 @@
 // Executed inside the official extension IFrame, alongside the bundled viewer.
 window.clearanceBridge = {
-  async request(path,body) {
-    try {
-      return await eda.sys_ClientUrl.request('http://127.0.0.1:8777/extension'+path,
-        'POST',JSON.stringify(body),{headers:{'Content-Type':'application/json','X-Clearance-Key':'__PAIRING_KEY__'}})
-    } catch (err) {
-      throw Error('请检查本机 extension_server.py 服务、配对包和扩展的外部交互授权。'+err.message)
-    }
-  },
   async connect() {
     const label = $('pcb').parentElement
     label.hidden=true
     const snapshot = await readSelection()
+    this.snapshot=snapshot
     const c=snapshot.component
     this.ref=c.designator
     this.boardFile=new File([JSON.stringify({ok:true,value:{pcbId:snapshot.pcbId,components:snapshot.components}})],

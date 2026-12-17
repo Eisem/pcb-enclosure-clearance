@@ -19,7 +19,7 @@ def package(output, key):
     functions = [item['registerFn'] for item in json.loads(manifest)['headerMenus']['pcb'][0]['menuItems']]
     entry = ('var edaEsbuildExportName = (() => {\n' + host + '\n' + menu +
              '\nreturn {activate(){},' + ','.join(functions) + '};\n})();')
-    script = '\n'.join([host, read('extension/frame.js').replace('__PAIRING_KEY__', key),
+    script = '\n'.join([host, read('extension/frame.js'), read('extension/service.js').replace('__PAIRING_KEY__', key),
                         read('viewer/view.js').replace('export function viewport', 'function viewport'),
                         read('viewer/app.js').replace("import {viewport} from './view.js'", '')])
     html = read('viewer/index.html').replace('<link rel="stylesheet" href="/style.css">',

@@ -25,6 +25,7 @@ async function task(fn){
   finally{ $('panel').disabled=false }
 }
 async function request(path,body){
+  if(window.clearanceBridge?.local) return window.clearanceBridge.local(path,body)
   const response=window.clearanceBridge
     ? await window.clearanceBridge.request(path,body)
     : await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
@@ -56,6 +57,8 @@ async function input(){
   if(!custom) return {example:$('scene').value}
   const files=[window.clearanceBridge?.boardFile || $('pcb').files[0],...$('cad').files]
   if(!files[0]||files.length<2) throw Error('请选择一块 PCB 和至少一个 STEP。')
+  if(window.clearanceBridge?.local && (files.length>65 || files.slice(1).reduce((n,f)=>n+f.size,0)>16*1024**2))
+    throw Error('最多选择 64 个 STEP，合计不超过 16 MiB。')
   if(files.reduce((n,f)=>n+f.size,0)>71*1024**2) throw Error('文件合计不能超过 71 MiB。')
   const options={mode:$('mode').value,ref:$('linkref').value.trim()}
   if($('rules').files.length){
@@ -190,7 +193,9 @@ try{
   view=viewport($('model'))
   if(window.clearanceBridge) {
     tab(true)
+    $('panel').disabled=true
     window.clearanceBridge.connect().catch(e=>status('无法读取',e.message,'error'))
+      .finally(()=>{$('panel').disabled=false})
   } else task(load)
 }catch(e){
   $('panel').disabled=true

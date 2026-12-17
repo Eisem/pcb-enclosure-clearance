@@ -38,5 +38,11 @@ def test_step_wasm(tmp_path):
         pytest.skip('Install replicad-opencascadejs@1.2.1 and Node 22+ to run the WASM suite')
     main()
     with zipfile.ZipFile(TARGET) as package:
+        manifest = json.loads(package.read('extension.json'))
+        page = package.read('iframe/index.html')
+        assert b'__PAIRING_KEY__' not in page and b'127.0.0.1' not in page
+        assert b'sys_ClientUrl' not in page and b'new Worker' in page
+        assert {item['registerFn'] for item in manifest['headerMenus']['pcb'][0]['menuItems']} == {
+            'inspectConnector', 'focusConnector', 'showSelection', 'runtimeTest'}
         package.extractall(tmp_path)
     subprocess.run(['node', str(SOURCE / 'step.test.cjs')], cwd=tmp_path, check=True, timeout=90)
